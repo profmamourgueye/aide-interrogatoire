@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='theme-color' content='rgb(23,45,76)'>
+<meta name='description' content='Outil pédagogique d’aide à l’interrogatoire et à l’examen clinique en gynécologie-obstétrique – Pr Mamour GUEYE, UCAD Dakar'>
+<title>Calculatrices obstétricales</title>
+<link rel='icon' href='assets/icon.svg' type='image/svg+xml'>
+<link rel='manifest' href='manifest.webmanifest'>
+<link rel='stylesheet' href='assets/nav.css'>
+</head>
+<body>
+<nav class='appnav'><a href='index.html' class='home '>⌂ Accueil</a><a href='douleur-pelvienne-aigue.html' class=''>Douleur aiguë</a><a href='douleur-pelvienne-chronique.html' class=''>Douleur chronique</a><a href='mastodynie.html' class=''>Mastodynie</a><a href='calculatrices-obstetricales.html' class='on'>Calculatrices</a><a href='credits.html' class=''>Crédits</a></nav>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:rgb(244,247,251);color:rgb(31,44,62)}body{padding:12px;overflow-x:hidden;line-height:1.45}.wrap{max-width:1280px;margin:auto}.top{position:sticky;top:0;z-index:1000;background:rgb(23,45,76);border-radius:11px;box-shadow:0 3px 12px rgba(0,0,0,.13);overflow:hidden;margin-bottom:12px}.brand{padding:13px 17px 10px;color:white}.title{font-size:20px;font-weight:850}.sub{font-size:12px;color:rgb(201,218,237);margin-top:2px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}.tab{border:0;border-right:1px solid rgba(255,255,255,.14);background:rgb(38,71,113);color:rgb(231,240,250);padding:12px 8px;font-size:13px;font-weight:800;cursor:pointer;min-height:48px}.tab:last-child{border:0}.tab.on{background:rgb(220,243,226);color:rgb(25,106,50);box-shadow:inset 0 -3px 0 rgb(52,145,77)}.card{background:rgb(255,255,255);border:1px solid rgb(192,210,232);border-radius:12px;padding:16px;box-shadow:0 2px 7px rgba(25,51,87,.055)}.head{display:flex;align-items:center;gap:10px;background:rgb(35,79,130);color:white;border-radius:9px;padding:12px 14px;margin-bottom:16px}.icon{width:35px;height:35px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:white;color:rgb(28,72,122);font-size:18px;font-weight:900;flex:none}.h1{font-size:17px;font-weight:850}.help{font-size:12px;color:rgb(223,235,248);margin-top:2px}.grid,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.fieldbox{background:rgb(235,243,253);border:1px solid rgb(188,210,236);border-radius:9px;padding:12px;min-width:0}.fieldbox:nth-child(even){background:rgb(249,251,254)}.lab{font-size:13px;font-weight:750;color:rgb(46,71,102);margin-bottom:7px}.fieldbox input,.fieldbox select{width:100%;min-width:0;height:39px;border:1px solid rgb(164,188,216);border-radius:8px;background:white;padding:7px 10px;font:inherit;font-size:14px;color:rgb(25,44,68);outline:none}.fieldbox select{min-height:48px;cursor:pointer}.fieldbox input:focus,.fieldbox select:focus{border-color:rgb(42,103,162);box-shadow:0 0 0 2px rgba(42,103,162,.12)}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:15px}.result{border:1px solid rgb(187,209,233);background:rgb(240,247,255);border-radius:10px;padding:13px;min-width:0}.result:nth-child(even){background:rgb(250,252,255)}.rl{font-size:12px;font-weight:800;color:rgb(55,80,112)}.rv{font-size:21px;font-weight:900;color:rgb(27,75,124);margin-top:5px;line-height:1.2;overflow-wrap:anywhere}.rs{font-size:12px;color:rgb(95,113,134);margin-top:4px}.primary{background:rgb(225,238,252);border-color:rgb(155,190,227)}.primary .rv{color:rgb(23,73,123)}.bishopGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bcard{border:1px solid rgb(190,211,234);border-radius:10px;padding:13px;background:rgb(238,245,253);min-width:0}.bcard:nth-child(even){background:rgb(251,253,255)}.bhead{display:flex;align-items:center;gap:9px;margin-bottom:11px}.num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:rgb(31,76,125);background:white;flex:none}.bname{font-size:15px;font-weight:850;color:rgb(27,58,93)}.bchoices{display:grid;gap:8px}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}.presentChoices{grid-template-columns:repeat(4,minmax(0,1fr))}.bchoice{border:1px solid rgb(180,199,222);border-radius:8px;background:white;padding:10px 7px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;text-align:center;cursor:pointer;user-select:none;flex-wrap:wrap;overflow-wrap:anywhere}.bchoice span{font-weight:900;color:rgb(46,88,135)}.bchoice.on{background:rgb(216,242,224);border-color:rgb(54,145,79);color:rgb(25,104,48);box-shadow:inset 0 0 0 1px rgb(54,145,79)}.bchoice.on span{color:rgb(25,104,48)}.bbottom{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.75fr);gap:12px}.scorePanel{border-radius:10px;background:rgb(28,68,113);color:white;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px}.scoreTitle{font-size:13px;font-weight:800;color:rgb(214,230,246)}.scoreInterpret{font-size:15px;font-weight:850;margin-top:5px}.scoreBig{font-size:37px;font-weight:950;white-space:nowrap}.scoreBig small{font-size:18px;color:rgb(211,227,243)}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:800;cursor:pointer}.copy{background:rgb(35,79,125);color:white}.reset{background:white;border:1px solid rgb(178,196,217);color:rgb(53,73,98)}.hide{display:none}@media(max-width:900px){.grid3,.results{grid-template-columns:repeat(2,minmax(0,1fr))}.bishopGrid{grid-template-columns:1fr}.bbottom{grid-column:auto}}@media(max-width:620px){body{padding:6px}.brand{padding:11px}.title{font-size:18px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{font-size:12px;min-height:44px}.card{padding:10px}.grid,.grid3,.results{grid-template-columns:1fr}.bishopGrid,.bbottom{grid-template-columns:1fr}.presentChoices{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}.bchoice{font-size:12px}.head{padding:10px}}
+</style>
+<div class='top'>
+<div class='brand'>
+<div class='title'>Calculatrices obstétricales</div>
+<div class='sub'>Datation de grossesse · transfert embryonnaire · score cervical</div>
+</div>
+<div class='tabs'>
+<button id='t0' class='tab on' onclick='showTab(0)'>
+Gravidogramme
+</button>
+<button id='t1' class='tab' onclick='showTab(1)'>
+DDR par échographie
+</button>
+<button id='t2' class='tab' onclick='showTab(2)'>
+DDR par transfert
+</button>
+<button id='t3' class='tab' onclick='showTab(3)'>
+Score de Bishop
+</button>
+</div>
+</div>
+<div class='wrap'>
+<!-- ========================================
+GAVIDOGRAMME
+======================================== -->
+<div id='p0' class='card'>
+<div class='head'>
+<div class='icon'>G</div>
+<div>
+<div class='h1'>Gravidogramme</div>
+<div class='help'>Calcul du terme à partir de la date des dernières règles</div>
+</div>
+</div>
+<div class='grid'>
+<div class='fieldbox'>
+<div class='lab'>Date de référence</div>
+<input type='date' id='gToday'>
+</div>
+<div class='fieldbox'>
+<div class='lab'>Date des dernières règles</div>
+<input type='date' id='gDDR'>
+</div>
+</div>
+<div class='results'>
+<div class='result primary'>
+<div class='rl'>Terme actuel</div>
+<div class='rv' id='gTerm'>—</div>
+<div class='rs'>Semaines d'aménorrhée + jours</div>
+</div>
+<div class='result'>
+<div class='rl'>Date prévue d'accouchement</div>
+<div class='rv' id='gDPA'>—</div>
+<div class='rs'>DDR + 280 jours</div>
+</div>
+<div class='result'>
+<div class='rl'>Jours depuis la DDR</div>
+<div class='rv' id='gDays'>—</div>
+<div class='rs'>Âge gestationnel en jours</div>
+</div>
+</div>
+<div class='actions'>
+<button class='btn reset' onclick='resetG()'>Réinitialiser</button>
+<button class='btn copy' onclick='copyG(this)'>Copier</button>
+</div>
+</div>
+<!-- ========================================
+DDR ECHOGRAPHIE
+======================================== -->
+<div id='p1' class='card hide'>
+<div class='head'>
+<div class='icon'>É</div>
+<div>
+<div class='h1'>Reconstituer une DDR par échographie</div>
+<div class='help'>À partir de la date de l'échographie et du terme échographique</div>
+</div>
+</div>
+<div class='grid3'>
+<div class='fieldbox'>
+<div class='lab'>Date de l'échographie</div>
+<input type='date' id='eDate'>
+</div>
+<div class='fieldbox'>
+<div class='lab'>Semaines d'aménorrhée</div>
+<input type='number' min='0' max='45' id='eW' placeholder='ex. 12'>
+</div>
+<div class='fieldbox'>
+<div class='lab'>Jours</div>
+<select id='eD'>
+<option value='0'>0 jour</option>
+<option value='1'>1 jour</option>
+<option value='2'>2 jours</option>
+<option value='3'>3 jours</option>
+<option value='4'>4 jours</option>
+<option value='5'>5 jours</option>
+<option value='6'>6 jours</option>
+</select>
+</div>
+</div>
+<div class='results'>
+<div class='result primary'>
+<div class='rl'>DDR reconstituée</div>
+<div class='rv' id='eDDR'>—</div>
+<div class='rs'>Date échographie − terme</div>
+</div>
+<div class='result'>
+<div class='rl'>Date prévue d'accouchement</div>
+<div class='rv' id='eDPA'>—</div>
+<div class='rs'>DDR reconstituée + 280 jours</div>
+</div>
+<div class='result'>
+<div class='rl'>Terme échographique</div>
+<div class='rv' id='eTerm'>—</div>
+<div class='rs'>Terme renseigné</div>
+</div>
+</div>
+<div class='actions'>
+<button class='btn reset' onclick='resetE()'>Réinitialiser</button>
+<button class='btn copy' onclick='copyE(this)'>Copier</button>
+</div>
+</div>
+<!-- ========================================
+TRANSFERT
+======================================== -->
+<div id='p2' class='card hide'>
+<div class='head'>
+<div class='icon'>T</div>
+<div>
+<div class='h1'>Reconstituer une DDR après transfert embryonnaire</div>
+<div class='help'>Datation obstétricale selon l'âge de l'embryon au transfert</div>
+</div>
+</div>
+<div class='grid'>
+<div class='fieldbox'>
+<div class='lab'>Date du transfert</div>
+<input type='date' id='tDate'>
+</div>
+<div class='fieldbox'>
+<div class='lab'>Âge de l'embryon au transfert</div>
+<select id='tEmbryo'>
+<option value=''>Choisir</option>
+<option value='2'>Embryon J2</option>
+<option value='3'>Embryon J3</option>
+<option value='5'>Blastocyste J5</option>
+<option value='6'>Blastocyste J6</option>
+</select>
+</div>
+</div>
+<div class='results'>
+<div class='result primary'>
+<div class='rl'>DDR théorique</div>
+<div class='rv' id='tDDR'>—</div>
+<div class='rs'>DDR obstétricale équivalente</div>
+</div>
+<div class='result'>
+<div class='rl'>Date prévue d'accouchement</div>
+<div class='rv' id='tDPA'>—</div>
+<div class='rs'>Datation selon transfert</div>
+</div>
+<div class='result'>
+<div class='rl'>Terme au transfert</div>
+<div class='rv' id='tTerm'>—</div>
+<div class='rs'>2 SA + âge embryonnaire</div>
+</div>
+</div>
+<div class='actions'>
+<button class='btn reset' onclick='resetT()'>Réinitialiser</button>
+<button class='btn copy' onclick='copyT(this)'>Copier</button>
+</div>
+</div>
+<!-- ========================================
+BISHOP
+======================================== -->
+<div id='p3' class='card hide'>
+<div class='head'>
+<div class='icon'>B</div>
+<div>
+<div class='h1'>Score de Bishop</div>
+<div class='help'>Évaluation de la maturation cervicale</div>
+</div>
+</div>
+<div class='bishopGrid'>
+<!-- 1 POSITION -->
+<div class='bcard violet'>
+<div class='bhead'>
+<div class='num'>1</div>
+<div class='bname'>Position du col</div>
+</div>
+<div class='bchoices cols3'>
+<div class='bchoice' data-b='position' data-v='0'>
+Postérieure <span>0</span>
+</div>
+<div class='bchoice' data-b='position' data-v='1'>
+Médiane <span>1</span>
+</div>
+<div class='bchoice' data-b='position' data-v='2'>
+Antérieure <span>2</span>
+</div>
+</div>
+</div>
+<!-- 2 EFFACEMENT -->
+<div class='bcard blue'>
+<div class='bhead'>
+<div class='num'>2</div>
+<div class='bname'>Effacement du col</div>
+</div>
+<div class='bchoices cols4'>
+<div class='bchoice' data-b='effacement' data-v='0'>
+Long 0–30 % <span>0</span>
+</div>
+<div class='bchoice' data-b='effacement' data-v='1'>
+Mi-long 40–50 % <span>1</span>
+</div>
+<div class='bchoice' data-b='effacement' data-v='2'>
+Court 60–70 % <span>2</span>
+</div>
+<div class='bchoice' data-b='effacement' data-v='3'>
+Effacé ≥80 % <span>3</span>
+</div>
+</div>
+</div>
+<!-- 3 CONSISTANCE -->
+<div class='bcard green'>
+<div class='bhead'>
+<div class='num'>3</div>
+<div class='bname'>Consistance du col</div>
+</div>
+<div class='bchoices cols3'>
+<div class='bchoice' data-b='consistance' data-v='0'>
+Ferme <span>0</span>
+</div>
+<div class='bchoice' data-b='consistance' data-v='1'>
+Moyenne <span>1</span>
+</div>
+<div class='bchoice' data-b='consistance' data-v='2'>
+Molle <span>2</span>
+</div>
+</div>
+</div>
+<!-- 4 DILATATION -->
+<div class='bcard orange'>
+<div class='bhead'>
+<div class='num'>4</div>
+<div class='bname'>Dilatation cervicale</div>
+</div>
+<div class='bchoices cols4'>
+<div class='bchoice' data-b='dilatation' data-v='0'>
+Fermé <span>0</span>
+</div>
+<div class='bchoice' data-b='dilatation' data-v='1'>
+1–2 cm <span>1</span>
+</div>
+<div class='bchoice' data-b='dilatation' data-v='2'>
+3–4 cm <span>2</span>
+</div>
+<div class='bchoice' data-b='dilatation' data-v='3'>
+≥5 cm <span>3</span>
+</div>
+</div>
+</div>
+<!-- 5 PRESENTATION + SCORE -->
+<div class='bbottom'>
+<div class='bcard pink'>
+<div class='bhead'>
+<div class='num'>5</div>
+<div class='bname'>Présentation</div>
+</div>
+<div class='bchoices presentChoices'>
+<div class='bchoice' data-b='station' data-v='0'>
+Mobile <span>0</span>
+</div>
+<div class='bchoice' data-b='station' data-v='1'>
+Amorcée <span>1</span>
+</div>
+<div class='bchoice' data-b='station' data-v='2'>
+Fixée <span>2</span>
+</div>
+<div class='bchoice' data-b='station' data-v='3'>
+Engagée <span>3</span>
+</div>
+</div>
+</div>
+<div class='scorePanel'>
+<div>
+<div class='scoreTitle'>SCORE DE BISHOP</div>
+<div class='scoreInterpret' id='bishopInterp'>Renseigner les 5 critères</div>
+<div class='rs' id='bishopDetail'>Aucun critère sélectionné</div>
+</div>
+<div class='scoreBig'>
+<span id='bishopScore'>0</span><small>/13</small>
+</div>
+</div>
+</div>
+</div>
+<div class='actions'>
+<button class='btn reset' onclick='resetB()'>Réinitialiser</button>
+<button class='btn copy' onclick='copyB(this)'>Copier</button>
+</div>
+</div>
+</div>
+<script>
+/* =========================
+OUTILS
+========================= */
+function E(i){
+return document.getElementById(i)
+}
+function parseDate(v){
+if(!v)return null;
+var p=v.split('-');
+return new Date(
+Number(p[0]),
+Number(p[1])-1,
+Number(p[2]),
+12,0,0,0
+)
+}
+function addDays(d,n){
+var x=new Date(d.getTime());
+x.setDate(x.getDate()+n);
+return x
+}
+function diffDays(a,b){
+return Math.floor(
+(a.getTime()-b.getTime())/86400000
+)
+}
+function fdate(d){
+if(!d||isNaN(d.getTime()))
+return '—';
+var j=('0'+d.getDate()).slice(-2);
+var m=('0'+(d.getMonth()+1)).slice(-2);
+return j+'/'+m+'/'+d.getFullYear()
+}
+function isoToday(){
+var d=new Date();
+var y=d.getFullYear();
+var m=('0'+(d.getMonth()+1)).slice(-2);
+var j=('0'+d.getDate()).slice(-2);
+return y+'-'+m+'-'+j
+}
+function flash(b){
+var t=b.innerHTML;
+b.innerHTML='Copié';
+setTimeout(function(){
+b.innerHTML=t
+},900)
+}
+function copyText(txt,b){
+var x=document.createElement('textarea');
+x.value=txt;
+document.body.appendChild(x);
+x.select();
+document.execCommand('copy');
+x.remove();
+flash(b)
+}
+/* =========================
+ONGLETS
+========================= */
+function showTab(n){
+for(var i=0;i<4;i++){
+E('p'+i).className=
+'card '+(i==n?'':'hide');
+E('t'+i).className=
+'tab '+(i==n?'on':'')
+}
+window.scrollTo(0,0)
+}
+/* =========================
+GAVIDOGRAMME
+========================= */
+function calcG(){
+var ref=parseDate(E('gToday').value);
+var ddr=parseDate(E('gDDR').value);
+if(!ref||!ddr){
+E('gTerm').innerHTML='—';
+E('gDPA').innerHTML='—';
+E('gDays').innerHTML='—';
+return
+}
+var days=diffDays(ref,ddr);
+if(days<0){
+E('gTerm').innerHTML='Date incohérente';
+E('gDPA').innerHTML='—';
+E('gDays').innerHTML='—';
+return
+}
+var w=Math.floor(days/7);
+var j=days%7;
+E('gTerm').innerHTML=
+w+' SA + '+j+' j';
+E('gDPA').innerHTML=
+fdate(addDays(ddr,280));
+E('gDays').innerHTML=
+days+' j'
+}
+function resetG(){
+E('gToday').value=isoToday();
+E('gDDR').value='';
+calcG()
+}
+function copyG(b){
+if(E('gTerm').innerText=='—')
+return;
+copyText(
+'GAVIDOGRAMME\n'+
+'Date de référence : '+
+fdate(parseDate(E('gToday').value))+'\n'+
+'DDR : '+
+fdate(parseDate(E('gDDR').value))+'\n'+
+'Terme : '+
+E('gTerm').innerText+'\n'+
+'Date prévue d’accouchement : '+
+E('gDPA').innerText,
+b
+)
+}
+/* =========================
+DDR PAR ECHOGRAPHIE
+========================= */
+function calcE(){
+var d=parseDate(E('eDate').value);
+var w=parseInt(E('eW').value);
+var j=parseInt(E('eD').value)||0;
+if(!d||isNaN(w)){
+E('eDDR').innerHTML='—';
+E('eDPA').innerHTML='—';
+E('eTerm').innerHTML='—';
+return
+}
+if(w<0||w>45){
+E('eDDR').innerHTML='Terme invalide';
+E('eDPA').innerHTML='—';
+E('eTerm').innerHTML='—';
+return
+}
+var ga=w*7+j;
+var ddr=addDays(d,-ga);
+E('eDDR').innerHTML=
+fdate(ddr);
+E('eDPA').innerHTML=
+fdate(addDays(ddr,280));
+E('eTerm').innerHTML=
+w+' SA + '+j+' j'
+}
+function resetE(){
+E('eDate').value='';
+E('eW').value='';
+E('eD').value='0';
+calcE()
+}
+function copyE(b){
+if(
+E('eDDR').innerText=='—'||
+E('eDDR').innerText=='Terme invalide'
+)
+return;
+copyText(
+'DATATION PAR ÉCHOGRAPHIE\n'+
+'Date de l’échographie : '+
+fdate(parseDate(E('eDate').value))+'\n'+
+'Terme échographique : '+
+E('eTerm').innerText+'\n'+
+'DDR reconstituée : '+
+E('eDDR').innerText+'\n'+
+'Date prévue d’accouchement : '+
+E('eDPA').innerText,
+b
+)
+}
+/* =========================
+TRANSFERT EMBRYONNAIRE
+========================= */
+function calcT(){
+var d=parseDate(E('tDate').value);
+var age=parseInt(
+E('tEmbryo').value
+);
+if(!d||isNaN(age)){
+E('tDDR').innerHTML='—';
+E('tDPA').innerHTML='—';
+E('tTerm').innerHTML='—';
+return
+}
+/*
+DDR obstétricale équivalente :
+date transfert - (14 jours + âge embryonnaire)
+*/
+var ddr=
+addDays(
+d,
+-(14+age)
+);
+E('tDDR').innerHTML=
+fdate(ddr);
+E('tDPA').innerHTML=
+fdate(
+addDays(ddr,280)
+);
+E('tTerm').innerHTML=
+'2 SA + '+age+' j'
+}
+function resetT(){
+E('tDate').value='';
+E('tEmbryo').value='';
+calcT()
+}
+function copyT(b){
+if(E('tDDR').innerText=='—')
+return;
+var age=
+E('tEmbryo')
+.options[
+E('tEmbryo').selectedIndex
+].text;
+copyText(
+'DATATION APRÈS TRANSFERT EMBRYONNAIRE\n'+
+'Date du transfert : '+
+fdate(parseDate(E('tDate').value))+'\n'+
+'Embryon transféré : '+
+age+'\n'+
+'Terme au transfert : '+
+E('tTerm').innerText+'\n'+
+'DDR théorique : '+
+E('tDDR').innerText+'\n'+
+'Date prévue d’accouchement : '+
+E('tDPA').innerText,
+b
+)
+}
+/* =========================
+BISHOP
+========================= */
+var B={};
+document.querySelectorAll(
+'.bchoice'
+).forEach(function(x){
+x.onclick=function(){
+var k=this.dataset.b;
+document.querySelectorAll(
+'[data-b="'+k+'"]'
+).forEach(function(z){
+z.classList.remove('on')
+});
+this.classList.add('on');
+B[k]=parseInt(
+this.dataset.v
+);
+calcB()
+}
+});
+function calcB(){
+var keys=[
+'position',
+'effacement',
+'consistance',
+'dilatation',
+'station'
+];
+var score=0;
+var count=0;
+keys.forEach(function(k){
+if(B[k]!==undefined){
+score+=B[k];
+count++
+}
+});
+E('bishopScore').innerHTML=
+score;
+if(count<5){
+E('bishopInterp').innerHTML=
+'Score incomplet';
+E('bishopDetail').innerHTML=
+count+
+' critère'+
+(count>1?'s':'')+
+' / 5 renseigné'+
+(count>1?'s':'');
+return
+}
+var text='';
+if(score<=5){
+text='Col défavorable'
+}else if(score<=7){
+text='Maturation cervicale intermédiaire'
+}else{
+text='Col favorable'
+}
+E('bishopInterp').innerHTML=
+text;
+E('bishopDetail').innerHTML=
+'Score complet'
+}
+function resetB(){
+B={};
+document.querySelectorAll(
+'.bchoice'
+).forEach(function(x){
+x.classList.remove('on')
+});
+E('bishopScore').innerHTML='0';
+E('bishopInterp').innerHTML=
+'Renseigner les 5 critères';
+E('bishopDetail').innerHTML=
+'Aucun critère sélectionné'
+}
+function selectedLabel(k){
+var x=
+document.querySelector(
+'[data-b="'+k+'"].on'
+);
+if(!x)return '';
+return x.innerText
+.replace(/\s+[0-3]$/,'')
+.trim()
+}
+function copyB(b){
+var keys=[
+'position',
+'effacement',
+'consistance',
+'dilatation',
+'station'
+];
+var count=0;
+keys.forEach(function(k){
+if(B[k]!==undefined)
+count++
+});
+if(count<5)
+return;
+copyText(
+'SCORE DE BISHOP\n'+
+'Position du col : '+
+selectedLabel('position')+'\n'+
+'Effacement : '+
+selectedLabel('effacement')+'\n'+
+'Consistance : '+
+selectedLabel('consistance')+'\n'+
+'Dilatation : '+
+selectedLabel('dilatation')+'\n'+
+'Présentation : '+
+selectedLabel('station')+'\n'+
+'Score : '+
+E('bishopScore').innerText+
+'/13\n'+
+'Interprétation : '+
+E('bishopInterp').innerText,
+b
+)
+}
+/* =========================
+EVENEMENTS
+========================= */
+[
+'gToday',
+'gDDR',
+'eDate',
+'eW',
+'eD',
+'tDate',
+'tEmbryo'
+].forEach(function(id){
+E(id).addEventListener(
+'input',
+function(){
+if(id.indexOf('g')===0){
+calcG()
+}else if(id.indexOf('e')===0){
+calcE()
+}else{
+calcT()
+}
+}
+)
+});
+['gToday','gDDR','eDate','tDate'].forEach(function(id){
+E(id).addEventListener('change',function(){
+var el=this;
+setTimeout(function(){el.blur()},30)
+})
+});
+E('gToday').value=
+isoToday();
+calcG();
+calcE();
+calcT();
+calcB();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>

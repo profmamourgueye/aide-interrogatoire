@@ -1,0 +1,16 @@
+{
+  "name": "Aide à l’interrogatoire – Gynécologie-Obstétrique",
+  "short_name": "Aide interrogatoire",
+  "lang": "fr",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#eef3fa",
+  "theme_color": "#172d4c",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

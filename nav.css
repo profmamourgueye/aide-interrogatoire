@@ -1,0 +1,6 @@
+.appnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:1400px;margin:0 auto 10px;padding:0 2px;font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.appnav a{color:rgb(35,79,130);text-decoration:none;font-weight:700;padding:6px 11px;border-radius:18px;border:1px solid rgb(200,216,236);background:white;white-space:nowrap}
+.appnav a.on{background:rgb(35,79,130);color:white;border-color:rgb(35,79,130)}
+.appnav a.home{font-weight:850}
+@media(max-width:620px){.appnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.appnav a{padding:6px 10px;font-size:12px}}
+@media print{.appnav{display:none}}

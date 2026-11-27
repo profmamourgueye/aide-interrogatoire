@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='theme-color' content='rgb(23,45,76)'>
+<meta name='description' content='Outil pédagogique d’aide à l’interrogatoire et à l’examen clinique en gynécologie-obstétrique – Pr Mamour GUEYE, UCAD Dakar'>
+<title>Aide à l’interrogatoire – Gynécologie-Obstétrique</title>
+<link rel='icon' href='assets/icon.svg' type='image/svg+xml'>
+<link rel='manifest' href='manifest.webmanifest'>
+<link rel='stylesheet' href='assets/nav.css'>
+</head>
+<body>
+<nav class='appnav'><a href='index.html' class='home on'>⌂ Accueil</a><a href='douleur-pelvienne-aigue.html' class=''>Douleur aiguë</a><a href='douleur-pelvienne-chronique.html' class=''>Douleur chronique</a><a href='mastodynie.html' class=''>Mastodynie</a><a href='calculatrices-obstetricales.html' class=''>Calculatrices</a><a href='credits.html' class=''>Crédits</a></nav>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:rgb(238,243,250);color:rgb(31,44,62)}
+body{padding:14px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hero{background:rgb(23,45,76);color:white;border-radius:16px;padding:34px 30px 30px;position:relative;overflow:hidden;box-shadow:0 6px 22px rgba(23,45,76,.22)}
+.hero:after{content:'';position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero:before{content:'';position:absolute;right:60px;bottom:-120px;width:220px;height:220px;border-radius:50%;background:rgba(120,200,150,.10)}
+.uni{font-size:12px;font-weight:800;letter-spacing:1.6px;color:rgb(170,205,240);text-transform:uppercase}
+.dept{font-size:13px;color:rgb(201,218,237);margin-top:3px}
+.line{width:64px;height:4px;border-radius:3px;background:rgb(96,190,128);margin:22px 0 18px}
+h1{font-size:34px;line-height:1.15;margin:0;font-weight:850;max-width:760px;position:relative;z-index:1}
+.lead{font-size:16px;color:rgb(214,228,244);margin-top:12px;max-width:700px;position:relative;z-index:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+a.card{text-decoration:none;color:inherit;display:block;transition:transform .12s,box-shadow .12s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(25,51,87,.14)}
+.card{background:white;border:1px solid rgb(200,216,236);border-radius:12px;padding:16px;box-shadow:0 2px 7px rgba(25,51,87,.05);min-width:0}
+.ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:white;background:rgb(35,79,130);margin-bottom:10px}
+.ic.g{background:rgb(40,130,72)}.ic.p{background:rgb(160,60,110)}.ic.o{background:rgb(190,110,20)}
+.ct{font-size:15px;font-weight:850;color:rgb(27,58,93)}
+.cd{font-size:12.5px;color:rgb(80,98,120);margin-top:5px}
+.how{background:white;border:1px solid rgb(200,216,236);border-radius:12px;padding:16px 18px}
+.ht{font-size:13px;font-weight:850;color:rgb(35,79,130);letter-spacing:.4px;text-transform:uppercase;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.step{background:rgb(236,244,253);border-radius:9px;padding:10px;font-size:12.5px;font-weight:700;color:rgb(36,62,94);min-width:0}
+.step b{display:block;font-size:18px;color:rgb(40,130,72)}
+.author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:white;border:1px solid rgb(200,216,236);border-left:5px solid rgb(40,130,72);border-radius:12px;padding:16px 18px}
+.mono{width:58px;height:58px;border-radius:50%;background:rgb(35,79,130);color:white;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.an{font-size:17px;font-weight:850;color:rgb(23,45,76)}
+.at{font-size:13px;color:rgb(65,85,110)}
+.at a{color:rgb(35,79,130);font-weight:700;text-decoration:none}
+.warn{font-size:12px;color:rgb(100,116,139);text-align:center;padding:2px 10px 6px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:28px}}
+@media(max-width:560px){body{padding:8px}.hero{padding:24px 18px}.grid,.steps{grid-template-columns:1fr}h1{font-size:24px}.author{grid-template-columns:1fr}}
+
+/* ===== Animations de la page de garde ===== */
+.hero{background:linear-gradient(120deg,rgb(18,36,62),rgb(30,64,108),rgb(23,45,76),rgb(26,78,92));background-size:300% 300%;animation:heroBg 14s ease-in-out infinite}
+@keyframes heroBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero:after{animation:floatA 9s ease-in-out infinite}
+.hero:before{animation:floatB 11s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,25px) scale(1.08)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(35px,-20px)}}
+.fx{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}.d6{animation-delay:1.1s}.d7{animation-delay:1.3s}.d8{animation-delay:1.5s}.d9{animation-delay:1.8s}.d10{animation-delay:2.1s}
+.line{animation:grow 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{width:0}to{width:64px}}
+.ecg{position:absolute;left:0;right:0;bottom:14px;width:100%;height:70px;opacity:.55;pointer-events:none}
+.ecg path{fill:none;stroke:rgb(96,190,128);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 4.5s linear infinite}
+@keyframes ecg{0%{stroke-dashoffset:1400}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.heart{display:inline-block;color:rgb(255,120,130);animation:beat 1.2s ease-in-out infinite;margin-right:6px}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.ic{transition:transform .25s}a.card:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.mono{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(96,190,128,.45)}50%{box-shadow:0 0 0 10px rgba(96,190,128,0)}}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:rgb(96,190,128);color:rgb(15,40,30);font-weight:850;text-decoration:none;border-radius:24px;padding:11px 20px;position:relative;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform .15s}
+.go:hover{transform:translateY(-2px)}
+.go span{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.hero{padding-bottom:70px}
+@media(prefers-reduced-motion:reduce){.hero,.hero:after,.hero:before,.fx,.line,.ecg path,.heart,.mono,.go span{animation:none!important;opacity:1!important}.ecg path{stroke-dashoffset:0}}
+</style>
+<div class='wrap'>
+<div class='hero'>
+<div class='uni fx d1'>Université Cheikh Anta DIOP de Dakar</div>
+<div class='dept fx d2'>Gynécologie-Obstétrique · Enseignement clinique</div>
+<div class='line'></div>
+<h1 class='fx d3'><span class='heart'>♥</span>Aide à l’interrogatoire et à l’examen clinique</h1>
+<div class='lead fx d4'>Guides d’orientation diagnostique et calculatrices pour l’apprentissage du raisonnement clinique en gynécologie, obstétrique et sénologie.</div>
+<div class='tags fx d5'><span class='tag'>Étudiants en médecine</span><span class='tag'>Internes et DES</span><span class='tag'>Sages-femmes</span></div>
+<a class='go fx d6' href='douleur-pelvienne-aigue.html'>Commencer <span>→</span></a>
+<svg class='ecg' viewBox='0 0 1100 70' preserveAspectRatio='none' aria-hidden='true'><path d='M0 40 H260 L280 40 L295 20 L310 40 H360 L378 40 L392 6 L410 64 L425 40 H470 L490 28 L515 40 H760 L780 40 L795 20 L810 40 H860 L878 40 L892 6 L910 64 L925 40 H970 L990 28 L1015 40 H1100'/></svg>
+</div>
+<div class='grid'>
+<a class='card fx d6' href='douleur-pelvienne-aigue.html'><div class='ic'>A</div><div class='ct'>Douleur pelvienne aiguë</div><div class='cd'>Urgences gynécologiques, obstétricales, digestives et urinaires : GEU, torsion, IGH, appendicite…</div></a>
+<a class='card fx d7' href='douleur-pelvienne-chronique.html'><div class='ic g'>C</div><div class='ct'>Douleur pelvienne chronique</div><div class='cd'>Endométriose, adénomyose, causes vésicales, digestives, myofasciales, neuropathiques et tropicales.</div></a>
+<a class='card fx d8' href='mastodynie.html'><div class='ic p'>M</div><div class='ct'>Mastodynie</div><div class='cd'>Mastalgies cycliques et non cycliques, causes inflammatoires, pariétales et lésions à explorer.</div></a>
+<a class='card fx d9' href='calculatrices-obstetricales.html'><div class='ic o'>O</div><div class='ct'>Calculatrices obstétricales</div><div class='cd'>Terme et date d’accouchement, datation échographique, transfert embryonnaire, score de Bishop.</div></a>
+</div>
+<div class='how fx d9'>
+<div class='ht'>Démarche proposée</div>
+<div class='steps'>
+<div class='step'><b>1</b>Interrogatoire structuré</div>
+<div class='step'><b>2</b>Examen clinique orienté</div>
+<div class='step'><b>3</b>Signes d’alarme à éliminer</div>
+<div class='step'><b>4</b>Orientations argumentées et examens à discuter</div>
+<div class='step'><b>5</b>Observation résumée, prête à copier</div>
+</div>
+</div>
+<div class='author fx d10'>
+<div class='mono'>MG</div>
+<div>
+<div class='an'>Pr Mamour GUEYE, MD, MSc PH</div>
+<div class='at'>Gynécologue-Obstétricien · Professeur Titulaire des Universités<br>Université Cheikh Anta DIOP de DAKAR · <a href='mailto:mamour1.gueye@ucad.edu.sn'>mamour1.gueye@ucad.edu.sn</a></div>
+</div>
+</div>
+<div class='warn'><a href='credits.html' style='color:rgb(35,79,130);font-weight:700'>Crédits et références</a> · Outil pédagogique d’aide au raisonnement clinique. Il ne remplace ni l’examen clinique, ni le jugement du praticien, ni les recommandations en vigueur.</div>
+</div>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>

@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='theme-color' content='rgb(23,45,76)'>
+<meta name='description' content='Outil pédagogique d’aide à l’interrogatoire et à l’examen clinique en gynécologie-obstétrique – Pr Mamour GUEYE, UCAD Dakar'>
+<title>Mastodynie</title>
+<link rel='icon' href='assets/icon.svg' type='image/svg+xml'>
+<link rel='manifest' href='manifest.webmanifest'>
+<link rel='stylesheet' href='assets/nav.css'>
+</head>
+<body>
+<nav class='appnav'><a href='index.html' class='home '>⌂ Accueil</a><a href='douleur-pelvienne-aigue.html' class=''>Douleur aiguë</a><a href='douleur-pelvienne-chronique.html' class=''>Douleur chronique</a><a href='mastodynie.html' class='on'>Mastodynie</a><a href='calculatrices-obstetricales.html' class=''>Calculatrices</a><a href='credits.html' class=''>Crédits</a></nav>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:rgb(245,247,250);color:rgb(31,41,55)}
+body{padding:12px;overflow-x:hidden;line-height:1.45}
+.top{position:sticky;top:0;z-index:1000;background:rgb(23,32,51);color:white;border-radius:10px;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.title{font-size:20px;font-weight:800}.sub{font-size:12px;color:rgb(203,213,225)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab,.btn{border:0;border-radius:7px;padding:10px 14px;font-size:13px;font-weight:750;cursor:pointer}
+.tab{background:rgb(51,65,85);color:rgb(219,228,238)}.tab.on{background:white;color:rgb(23,32,51)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,.85fr);gap:12px;align-items:start}
+.panel,.box{background:white;border:1px solid rgb(225,230,236);border-radius:10px;padding:15px;min-width:0}
+.sec{border-bottom:1px solid rgb(237,240,243);padding:13px 0}.sec:last-child{border:0}
+.sh{font-size:15px;font-weight:800;margin-bottom:10px}
+.n{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:7px;background:rgb(232,238,248);color:rgb(35,72,118);margin-right:8px}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opt{border:1px solid rgb(216,222,231);border-radius:7px;padding:8px 11px;background:rgb(250,251,252);cursor:pointer;user-select:none;line-height:1.25}
+.opt.active{border-color:rgb(49,95,145);background:rgb(234,242,251);color:rgb(23,61,101);font-weight:700}
+.opt.danger.active{background:rgb(253,236,236);border-color:rgb(221,85,85);color:rgb(165,24,24)}
+.row,.row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:13px;align-items:start}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab{font-size:12px;font-weight:800;color:rgb(88,104,124);margin-bottom:6px}
+.field{width:100%;min-width:0;min-height:40px;border:1px solid rgb(204,214,226);border-radius:7px;padding:9px 11px;font:inherit;background:white}
+.field:focus{outline:2px solid rgb(170,200,234);border-color:rgb(49,95,145)}
+.yn{display:flex;gap:6px;flex-wrap:wrap}.yn .opt{min-width:45px;text-align:center}
+.side{position:sticky;top:88px;height:max-content;min-width:0}
+.box{margin-bottom:11px}.alert{background:rgb(255,247,247);border-color:rgb(239,202,202)}
+.ori{background:rgb(247,250,255);border-color:rgb(206,220,236)}
+.miss{background:rgb(255,250,240);border-color:rgb(234,215,174)}
+.bt{font-size:13px;font-weight:800;margin-bottom:9px}
+.red{color:rgb(185,28,28)}.blue{color:rgb(35,79,125)}.orange{color:rgb(146,92,11)}
+.item{border-top:1px solid rgb(237,240,243);padding:9px 0}.item:first-child{border:0}
+.empty,.why{font-size:12px;color:rgb(100,116,139)}.name{font-weight:800}
+.badge{float:right;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:800;margin-left:6px}
+.b1{background:rgb(254,226,226);color:rgb(153,27,27)}.b2{background:rgb(254,243,199);color:rgb(146,64,14)}.b3{background:rgb(229,237,246);color:rgb(49,87,123)}
+.sum{font-size:13px;line-height:1.55;min-height:50px}.actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.copy{background:rgb(35,79,125);color:white}.reset{background:white;border:1px solid rgb(214,220,228)}
+.hide{display:none}.st{font-size:15px;font-weight:900;background:rgb(238,242,247);border-radius:7px;padding:9px 11px;margin:5px 0}
+input[type=range]{max-width:100%;width:100%;accent-color:rgb(35,79,125)}
+@media(min-width:1500px){.grid{grid-template-columns:minmax(0,1.8fr) minmax(350px,.75fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.side{position:static}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{padding:6px;font-size:13px}.top{padding:11px;align-items:flex-start;flex-direction:column}.title{font-size:18px}.panel,.box{padding:11px}.row,.row3{grid-template-columns:1fr;gap:10px}.opt{padding:8px 9px}.side{top:auto}}
+.question{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;padding:8px 10px;border:1px solid rgb(229,234,241);border-radius:8px;background:rgb(250,251,253)}
+.qlab{font-size:12px;font-weight:700;line-height:1.3;color:rgb(53,65,81);flex:1}
+.radios{display:flex;gap:5px;flex-shrink:0}
+.radios label{display:flex;align-items:center;gap:5px;padding:7px 9px;background:white;border:1px solid rgb(211,220,232);border-radius:7px;cursor:pointer;font-size:12px;white-space:nowrap}
+.radios label:has(input:checked){background:rgb(229,239,251);border-color:rgb(51,100,155);color:rgb(29,72,120);font-weight:800}
+.radios input{accent-color:rgb(35,79,125);margin:0}
+.sel{max-width:100%;cursor:pointer;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{border:1px solid rgb(179,201,225);border-radius:6px;background:rgb(232,242,253);color:rgb(28,70,112);padding:5px 8px;cursor:pointer;font-size:12px}
+.row>div,.row3>div{min-width:0}
+#assoc,#abd,#spec,#tv,#other{row-gap:8px}
+@media(max-width:560px){.question{gap:7px}.qlab{font-size:12px}.radios label{padding:6px 7px}}
+body{background:rgb(242,246,251);font-size:14px}
+.panel{background:transparent;border:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sec{background:rgb(255,255,255);border:1px solid rgb(217,228,241);border-radius:12px;padding:16px 18px;margin:0;box-shadow:0 1px 3px rgba(30,58,95,.04)}
+.sec:nth-child(even){background:rgb(241,247,255);border-color:rgb(210,225,244)}
+.sec:last-child{border:1px solid rgb(217,228,241)}
+.sh,.st{font-size:16px;font-weight:800;color:rgb(29,70,120);background:rgb(224,236,252);border:1px solid rgb(205,222,243);padding:9px 11px;border-radius:8px;margin:0 0 13px}
+.n{background:rgb(255,255,255);width:28px;height:28px;color:rgb(32,77,128);border:1px solid rgb(202,220,240)}
+.lab{font-size:12px;text-transform:none;letter-spacing:0;color:rgb(65,82,104);margin-bottom:6px}
+.field{height:41px;min-height:41px;padding:8px 11px;border-color:rgb(190,207,228);font-size:14px}
+.sel{height:49px;min-height:49px;font-size:14px;background:rgb(255,255,255)}
+input[type=date],input[type=time]{height:36px;min-height:36px;padding:5px 9px}
+.row,.row3{column-gap:13px;row-gap:11px}
+.question{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;min-width:0;min-height:49px;padding:7px 9px}
+.qlab{min-width:0;overflow-wrap:anywhere;line-height:1.3;font-size:12px;font-weight:700}
+.radios{display:flex;gap:5px;flex-wrap:nowrap;min-width:0}
+.radios label{padding:7px 8px;font-size:12px;gap:5px;white-space:nowrap}
+#assoc,#abd,#spec,#tv,#other{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ip,#ep{display:flex;flex-direction:column;gap:12px}
+#ip.hide,#ep.hide{display:none}
+#ep>.st{margin:0}
+#ep>.sec{margin:0}
+#ep>.st + .sec{margin-top:-12px;border-top-left-radius:0;border-top-right-radius:0}
+@media(min-width:950px) and (max-width:1400px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:650px){.sec{padding:12px}.row,.row3,#assoc,#abd,#spec,#tv,#other{grid-template-columns:1fr}.question{grid-template-columns:minmax(0,1fr) auto}.sh{font-size:15px}}
+html,body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.sec{border-color:rgb(178,200,226);box-shadow:0 2px 7px rgba(25,51,87,.055)}
+.sec:nth-child(even){background:rgb(230,240,252);border-color:rgb(164,194,229)}
+.sh,.st{background:rgb(35,79,130);border-color:rgb(35,79,130);color:rgb(255,255,255);font-size:16px;letter-spacing:.1px}
+.n{background:rgb(255,255,255);color:rgb(28,72,122);border-color:rgb(255,255,255)}
+.sel{height:52px;min-height:52px;font-size:15px;border:1px solid rgb(151,178,208);border-radius:8px}
+.chip{background:rgb(220,243,225);border-color:rgb(96,169,112);color:rgb(27,105,49);font-weight:700}
+.radios label:has(input:checked){background:rgb(214,241,222);border-color:rgb(54,145,79);color:rgb(25,104,48);font-weight:800}
+.radios input{accent-color:rgb(34,135,65)}
+.opt.active{background:rgb(214,241,222);border-color:rgb(54,145,79);color:rgb(25,104,48)}
+.tab.on{background:rgb(218,242,225);color:rgb(25,104,48)}
+.question{grid-template-columns:minmax(0,1fr) max-content}
+.qlab{font-size:13px;overflow-wrap:normal;word-break:normal}
+@media(min-width:951px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.question{grid-template-columns:minmax(0,1fr) max-content}.radios label{padding:7px}}
+#cycleQ,#gynQ,#uroQ,#digQ,#musQ,#neuroQ,#impactQ,#gex,#pelvicFloor{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:9px}
+@media(max-width:650px){#cycleQ,#gynQ,#uroQ,#digQ,#musQ,#neuroQ,#impactQ,#gex,#pelvicFloor{grid-template-columns:1fr}}
+.qg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
+@media(max-width:650px){.qg{grid-template-columns:1fr}}
+.inv{background:rgb(243,250,245);border-color:rgb(190,224,201)}
+.green{color:rgb(25,104,48)}
+.inv .item b{color:rgb(27,58,93)}
+.note{font-size:12px;color:rgb(100,116,139);margin-top:8px;border-top:1px dashed rgb(214,222,232);padding-top:7px}
+.foot{font-size:11px;color:rgb(100,116,139);text-align:center;padding:8px 4px 2px;line-height:1.45}
+</style>
+<div class='top'>
+<div>
+<div class='title'>Mastodynie</div>
+<div class='sub'>Douleur mammaire · orientation clinique</div>
+</div>
+<div class='tabs'>
+<button id='ti' class='tab on' onclick='pane(0)'>Interrogatoire</button>
+<button id='te' class='tab' onclick='pane(1)'>Examen</button>
+</div>
+</div>
+<div class='grid'><div class='panel'>
+<div id='ip'>
+<div class='sec'>
+<div class='sh'><span class='n'>1</span>Siège et caractéristiques</div>
+<div class='row'>
+<div>
+<div class='lab'>DURÉE</div>
+<input class='field' id='duration' placeholder='ex. 3 semaines'>
+</div>
+<div>
+<div class='lab'>INTENSITÉ /10</div>
+<input id='pain' type='range' min='0' max='10' value='0'>
+<b id='pv'>0/10</b>
+</div>
+</div>
+<div style='height:6px'></div>
+<div class='lab'>Côté</div><div class='opts' id='side'></div>
+<div style='height:5px'></div>
+<div class='lab'>Étendue</div><div class='opts' id='extent'></div>
+<div style='height:5px'></div>
+<div class='lab'>Caractère de la douleur</div><div class='opts multi' id='char'></div>
+</div>
+<div class='sec'>
+<div class='sh'><span class='n'>2</span>Temporalité</div>
+<div class='row' id='timeQ'></div>
+<div style='height:6px'></div>
+<div class='lab'>Relation au cycle</div><div class='opts multi' id='cycle'></div>
+</div>
+<div class='sec'>
+<div class='sh'><span class='n'>3</span>Signes mammaires associés</div>
+<div class='row' id='breastQ'></div>
+</div>
+<div class='sec'>
+<div class='sh'><span class='n'>4</span>Contexte inflammatoire / infectieux</div>
+<div class='row' id='infQ'></div>
+</div>
+<div class='sec'>
+<div class='sh'><span class='n'>5</span>Grossesse / allaitement</div>
+<div class='row' id='pregQ'></div>
+</div>
+<div class='sec'>
+<div class='sh'><span class='n'>6</span>Paroi thoracique</div>
+<div class='row' id='wallQ'></div>
+</div>
+<div class='sec'>
+<div class='sh'><span class='n'>7</span>Contexte et facteurs favorisants</div>
+<div class='row'>
+<div><div class='lab'>Âge (ans)</div><input class='field' id='age' type='number' placeholder='ex. 35'></div>
+<div></div>
+</div>
+<div style='height:8px'></div>
+<div class='row qg' id='riskQ'></div>
+<div style='height:8px'></div>
+<div class='lab'>Traitements / hormones</div><div class='opts multi' id='meds'></div>
+<div style='height:6px'></div>
+<div class='lab'>Autres facteurs</div><div class='opts multi' id='context'></div>
+</div>
+<div class='sec'>
+<div class='sh'><span class='n'>8</span>Retentissement</div>
+<div class='row' id='impactQ'></div>
+</div>
+</div>
+<div id='ep' class='hide'>
+<div class='st'>Inspection</div>
+<div class='sec'>
+<div class='row' id='inspect'></div>
+</div>
+<div class='st'>Palpation mammaire</div>
+<div class='sec'>
+<div class='row' id='palp'></div>
+</div>
+<div class='st'>Aires ganglionnaires et paroi</div>
+<div class='sec'>
+<div class='row' id='nodes'></div>
+</div>
+</div>
+</div>
+<div class='side'>
+<div class='box alert'>
+<div class='bt red'>⚠ SIGNES D’ALARME</div>
+<div id='alerts' class='empty'>Aucun signe d’alarme identifié</div>
+</div>
+<div class='box ori'>
+<div class='bt blue'>ORIENTATIONS ARGUMENTÉES</div>
+<div id='dx' class='empty'>Renseigner les données</div>
+</div>
+<div class='box miss'>
+<div class='bt orange'>À PRÉCISER</div>
+<div id='missing' class='empty'>Éléments discriminants</div>
+</div>
+<div class='box inv'>
+<div class='bt green'>EXAMENS COMPLÉMENTAIRES À DISCUTER</div>
+<div id='inv' class='empty'>Selon les orientations retenues</div>
+</div>
+<div class='box'>
+<div class='bt'>RÉSUMÉ INTERROGATOIRE</div>
+<div id='si' class='sum'>Aucune donnée renseignée.</div>
+<div class='actions'>
+<button class='btn copy' onclick='cp("si",this)'>Copier</button>
+<button class='btn reset' onclick='resetAll()'>Réinitialiser</button>
+</div>
+</div>
+<div class='box'>
+<div class='bt'>RÉSUMÉ EXAMEN</div>
+<div id='se' class='sum'>Aucune donnée renseignée.</div>
+<div class='actions'>
+<button class='btn copy' onclick='cp("se",this)'>Copier</button>
+<button class='btn copy' onclick='cpAll(this)'>Copier les 2</button>
+</div>
+</div>
+<div class='foot'>Outil pédagogique d’aide au raisonnement clinique · Pr Mamour GUEYE · UCAD Dakar<br>Ne remplace ni l’examen clinique ni le jugement du praticien.</div>
+</div></div>
+<script>
+var S={};
+function E(i){return document.getElementById(i)}
+function one(k){return S[k]?S[k][0]:''}
+function yes(k){return one(k)=='oui'}
+function no(k){return one(k)=='non'}
+function has(k,v){return S[k]&&S[k].indexOf(v)>-1}
+function val(i){return E(i)?E(i).value:''}
+function num(i){var x=parseFloat(String(val(i)).replace(',','.'));return isNaN(x)?0:x}
+function cycleDay(){
+var v=val('ddr');if(!v)return 0;
+var p=v.split('-');
+var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]),12,0,0,0);
+var n=new Date();n.setHours(12,0,0,0);
+return Math.floor((n.getTime()-d.getTime())/86400000)+1
+}
+function invHTML(ar,INV){
+var r=ar.filter(function(x){return INV[x[0]]}).slice(0,3);
+return r.length
+?r.map(function(x){return '<div class="item"><b>'+x[0]+'</b> : '+INV[x[0]]+'</div>'}).join('')
+:'<div class="empty">Selon les orientations retenues</div>'
+}
+function list(a){
+if(!a||!a.length)return'';
+return a.length<2?a[0]:a.slice(0,-1).join(', ')+' et '+a[a.length-1]
+}
+function opts(id,k,a,d){
+var multi=E(id).classList.contains('multi');
+E(id).innerHTML='<select class="field sel" data-select="'+k+'" data-multi="'+(multi?1:0)+'"><option value="">— Sélectionner —</option>'+a.map(function(x){return '<option value="'+x+'">'+x+'</option>'}).join('')+'</select>'+(multi?'<div class="chips" id="chips_'+k+'"></div>':'');
+}
+function nice(t){var acr={DDR:1,DIU:1,GEU:1,FID:1,FIG:1,IST:1,IGH:1,TA:1,TV:1,ECBU:1};return t.split(' ').map(function(w,i){var clean=w.replace(/[^A-Za-zÀ-ÿ]/g,'');return acr[clean]?w:(i===0?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():w.toLowerCase())}).join(' ')}
+function q(id,k,l,d){
+E(id).innerHTML='<div class="question"><div class="qlab">'+nice(l)+'</div><div class="radios"><label><input type="radio" name="r_'+k+'" data-radio="'+k+'" value="oui"> Oui</label><label><input type="radio" name="r_'+k+'" data-radio="'+k+'" value="non"> Non</label></div></div>';
+}
+function qset(id,a){
+E(id).innerHTML=a.map(function(x){
+return '<div id="q'+x[0]+'"></div>'
+}).join('');
+a.forEach(function(x){
+q('q'+x[0],x[0],x[1],x[2])
+})
+}
+opts('side','side',['Droite','Gauche','Bilatérale']);
+opts('extent','extent',['Focale','Diffuse']);
+opts('char','char',['Pesanteur','Tension','Brûlure','Élancement','Piqûre','Continue','Intermittente']);
+opts('cycle','cycle',['Prémenstruelle','Pendant les règles','Milieu de cycle','Indépendante du cycle']);
+opts('meds','meds',['Contraception hormonale','THM','Progestatif','Psychotrope','Spironolactone / digoxine']);
+opts('context','context',['Traumatisme','Chirurgie mammaire','Prothèse mammaire','Activité physique','Soutien-gorge inadapté']);
+qset('timeQ',[
+['cyclic','DOULEUR CYCLIQUE',0],
+['recurrent','RÉCIDIVANTE',0],
+['progressive','PROGRESSIVEMENT CROISSANTE',1],
+['persistent','PERSISTANTE',0]
+]);
+qset('breastQ',[
+['mass','MASSE PERÇUE',1],
+['discharge','ÉCOULEMENT MAMELONNAIRE',1],
+['bloody','ÉCOULEMENT SANGLANT',1],
+['retraction','RÉTRACTION MAMELONNAIRE',1],
+['skin','MODIFICATION CUTANÉE',1],
+['unipore','ÉCOULEMENT UNIPORE ET SPONTANÉ',1],
+['suddenLump','BOULE DOULOUREUSE D’APPARITION BRUTALE',0]
+]);
+qset('infQ',[
+['fever','FIÈVRE / FRISSONS',1],
+['redness','ROUGEUR',0],
+['heat','CHALEUR LOCALE',0],
+['swelling','TUMÉFACTION',0]
+]);
+qset('pregQ',[
+['preg','GROSSESSE EN COURS',0],
+['lactation','ALLAITEMENT',0],
+['postpartum','POST-PARTUM RÉCENT',0],
+['engorgement','ENGORGEMENT',0]
+]);
+qset('wallQ',[
+['movement','MAJORÉE PAR MOUVEMENT DU TRONC/BRAS',0],
+['pressure','REPRODUITE À LA PRESSION',0],
+['rib','DOULEUR COSTALE / STERNALE',0],
+['deepBreath','MAJORÉE À L’INSPIRATION',0],
+['cardiac','DOULEUR À L’EFFORT / DYSPNÉE / PALPITATIONS',1],
+['bandPain','BRÛLURE EN BANDE (TRAJET INTERCOSTAL)',0]
+]);
+qset('riskQ',[
+['meno','MÉNOPAUSÉE',0],
+['smoker','TABAGISME',0],
+['famHist','ANTÉCÉDENT FAMILIAL DE CANCER DU SEIN / OVAIRE',1],
+['personalCa','ANTÉCÉDENT PERSONNEL DE CANCER DU SEIN',1]
+]);
+qset('impactQ',[
+['impact','RETENTISSEMENT FONCTIONNEL',0],
+['sleep','TROUBLES DU SOMMEIL',0],
+['anxiety','INQUIÉTUDE IMPORTANTE',0]
+]);
+qset('inspect',[
+['inspectSkin','ANOMALIE CUTANÉE',1],
+['peauOrange','PEAU D’ORANGE',1],
+['inspectRetract','RÉTRACTION MAMELON / MAMELON DÉVIÉ',1],
+['inflammatory','PLACARD INFLAMMATOIRE',1],
+['nippleFissure','CREVASSES DU MAMELON',0],
+['cord','CORDON INDURÉ SOUS-CUTANÉ',0],
+['vesicles','ÉRUPTION VÉSICULEUSE EN BANDE',0]
+]);
+qset('palp',[
+['palpMass','MASSE PALPABLE',1],
+['massHard','MASSE DURE, IRRÉGULIÈRE OU FIXÉE',1],
+['massSoft','MASSE RÉGULIÈRE, MOBILE, RÉNITENTE',0],
+['nodular','SEINS NODULAIRES BILATÉRAUX',0],
+['retroareolar','EMPÂTEMENT RÉTRO-ARÉOLAIRE',0],
+['focalTender','DOULEUR FOCALE REPRODUCTIBLE',0],
+['diffTender','SENSIBILITÉ DIFFUSE',0],
+['fluctuant','COLLECTION / FLUCTUATION',1],
+['abscess','ABCÈS SUSPECT',1]
+]);
+qset('nodes',[
+['adenopathy','ADÉNOPATHIE AXILLAIRE / SUS-CLAVICULAIRE',1],
+['chestWall','DOULEUR PAROI THORACIQUE REPRODUCTIBLE',0],
+['costochondral','DOULEUR COSTO-CHONDRALE',0]
+]);
+document.querySelectorAll('[data-radio]').forEach(function(x){
+x.onchange=function(){S[this.dataset.radio]=[this.value];calc()}
+});
+document.querySelectorAll('[data-select]').forEach(function(x){
+x.onchange=function(){
+var k=this.dataset.select,v=this.value,m=this.dataset.multi=='1';
+if(!v)return;
+if(m){
+if(!S[k])S[k]=[];
+if(S[k].indexOf(v)<0)S[k].push(v);
+var c=E('chips_'+k);
+c.innerHTML=S[k].map(function(t){return '<button type="button" class="chip" data-chip="'+k+'" data-value="'+t+'">'+t+' ×</button>'}).join('');
+this.value='';
+}else S[k]=[v];
+calc()
+}
+});
+document.addEventListener('click',function(e){
+var x=e.target;
+if(!x.dataset.chip)return;
+var k=x.dataset.chip,v=x.dataset.value;
+S[k]=(S[k]||[]).filter(function(t){return t!==v});
+E('chips_'+k).innerHTML=S[k].map(function(t){return '<button type="button" class="chip" data-chip="'+k+'" data-value="'+t+'">'+t+' ×</button>'}).join('');
+calc()
+});
+document.querySelectorAll('.field').forEach(function(x){
+x.oninput=calc
+});
+E('pain').oninput=function(){
+E('pv').innerHTML=this.value+'/10';
+calc()
+};
+function pane(x){
+E('ip').className=x?'hide':'';
+E('ep').className=x?'':'hide';
+E('ti').className='tab '+(!x?'on':'');
+E('te').className='tab '+(x?'on':'')
+}
+function add(D,n,p,a){
+D[n].s+=p;
+if(a&&D[n].a.indexOf(a)<0)
+D[n].a.push(a)
+}
+var MC='Mastalgie cyclique',MNC='Mastalgie non cyclique',MFK='Mastopathie fibrokystique',KY='Kyste mammaire',MA='Mastite / abcès',EG='Engorgement / complication de lactation',EC='Mastite périductale / ectasie canalaire',PAR='Douleur pariétale / musculo-squelettique',MO='Maladie de Mondor (thrombophlébite superficielle)',ZO='Zona thoracique',EX='Douleur extra-mammaire (cardiaque, pleuro-pulmonaire)',IA='Mastodynie iatrogène',LS='Lésion mammaire suspecte à explorer';
+function engine(){
+var D={};
+[MC,MNC,MFK,KY,MA,EG,EC,PAR,MO,ZO,EX,IA,LS].forEach(function(k){D[k]={s:0,a:[]}});
+var ag=num('age');
+var lact=yes('lactation')||yes('postpartum');
+/* cyclique */
+if(yes('cyclic'))add(D,MC,4,'cyclicité');
+if(has('cycle','Prémenstruelle'))add(D,MC,4,'majoration prémenstruelle');
+if(one('side')=='Bilatérale')add(D,MC,1,'atteinte bilatérale');
+if(one('extent')=='Diffuse')add(D,MC,2,'douleur diffuse');
+if(yes('diffTender'))add(D,MC,1,'sensibilité diffuse');
+if(has('meds','Contraception hormonale')||has('meds','THM')||has('meds','Progestatif'))add(D,MC,1,'contexte hormonal');
+if(yes('nodular')){add(D,MFK,4,'seins nodulaires bilatéraux');if(yes('cyclic'))add(D,MFK,2,'cyclicité');if(ag>=30&&ag<=50)add(D,MFK,1,'âge 30–50 ans')}
+/* non cyclique */
+if(!yes('cyclic')&&(yes('persistent')||yes('recurrent')))add(D,MNC,2,'douleur persistante/récidivante');
+if(one('extent')=='Focale')add(D,MNC,2,'douleur focale');
+if(one('side')=='Droite'||one('side')=='Gauche')add(D,MNC,1,'unilatérale');
+if(has('context','Traumatisme')||has('context','Chirurgie mammaire')||has('context','Prothèse mammaire'))add(D,MNC,2,'contexte local');
+if(yes('focalTender'))add(D,MNC,1,'douleur focale reproductible');
+/* kyste */
+if(yes('suddenLump'))add(D,KY,3,'boule douloureuse brutale');
+if(yes('massSoft'))add(D,KY,4,'masse régulière, mobile, rénitente');
+if(D[KY].s>0&&ag>=35&&ag<=55)add(D,KY,1,'âge 35–55 ans');
+/* infectieux / lactation */
+if(yes('fever'))add(D,MA,3,'fièvre');
+if(yes('redness'))add(D,MA,3,'rougeur');
+if(yes('heat'))add(D,MA,2,'chaleur locale');
+if(yes('swelling'))add(D,MA,2,'tuméfaction');
+if(yes('inflammatory'))add(D,MA,3,'placard inflammatoire');
+if(yes('fluctuant')||yes('abscess'))add(D,MA,5,'collection/abcès suspect');
+if(lact)add(D,MA,1,'allaitement / post-partum');
+if(yes('nippleFissure')){add(D,MA,2,'crevasses (porte d’entrée)');add(D,EG,1,'crevasses')}
+if(yes('lactation'))add(D,EG,2,'allaitement');
+if(yes('postpartum'))add(D,EG,2,'post-partum');
+if(yes('engorgement'))add(D,EG,5,'engorgement');
+if(one('side')=='Bilatérale'&&one('extent')=='Diffuse'&&lact)add(D,EG,1,'atteinte diffuse bilatérale');
+if(!lact){
+if(yes('retroareolar'))add(D,EC,3,'empâtement rétro-aréolaire');
+if(yes('smoker')&&(D[EC].s>0||yes('discharge')||yes('inflammatory')||yes('abscess')))add(D,EC,2,'tabagisme');
+if(yes('discharge')&&!yes('bloody'))add(D,EC,1,'écoulement mamelonnaire');
+if((yes('inflammatory')||yes('abscess')||yes('fluctuant'))&&D[EC].s>0)add(D,EC,2,'inflammation hors lactation');
+if(yes('retraction')&&D[EC].s>0)add(D,EC,1,'rétraction (aussi suspecte de cancer)')
+}
+/* paroi et extra-mammaire */
+if(yes('movement'))add(D,PAR,3,'majoration aux mouvements');
+if(yes('pressure'))add(D,PAR,2,'reproduction à la pression');
+if(yes('rib')||yes('costochondral'))add(D,PAR,4,'douleur costale/costo-chondrale');
+if(yes('chestWall'))add(D,PAR,5,'douleur pariétale reproductible');
+if(has('context','Activité physique'))add(D,PAR,1,'activité physique');
+if(has('context','Soutien-gorge inadapté'))add(D,PAR,1,'soutien-gorge inadapté');
+if(yes('cord'))add(D,MO,6,'cordon induré sous-cutané');
+if(yes('vesicles'))add(D,ZO,6,'éruption vésiculeuse en bande');
+if(yes('bandPain'))add(D,ZO,3,'brûlure métamérique');
+if(yes('cardiac'))add(D,EX,4,'douleur d’effort / dyspnée / palpitations');
+if(yes('deepBreath'))add(D,EX,2,'majorée à l’inspiration');
+/* médicaments */
+if(has('meds','Psychotrope'))add(D,IA,3,'psychotrope');
+if(has('meds','Spironolactone / digoxine'))add(D,IA,3,'spironolactone/digoxine');
+if(has('meds','THM'))add(D,IA,2,'traitement hormonal de la ménopause');
+if(has('meds','Contraception hormonale')||has('meds','Progestatif'))add(D,IA,1,'hormones');
+/* lésion suspecte */
+if(yes('mass')||yes('palpMass'))add(D,LS,5,'masse mammaire');
+if(yes('massHard'))add(D,LS,6,'masse dure, irrégulière ou fixée');
+if(yes('bloody'))add(D,LS,5,'écoulement sanglant');
+else if(yes('unipore'))add(D,LS,3,'écoulement unipore spontané');
+else if(yes('discharge'))add(D,LS,1,'écoulement mamelonnaire');
+if(yes('retraction')||yes('inspectRetract'))add(D,LS,5,'rétraction mamelonnaire');
+if(yes('skin')||yes('inspectSkin'))add(D,LS,3,'modification cutanée');
+if(yes('peauOrange'))add(D,LS,6,'peau d’orange');
+if(yes('inflammatory')&&!lact)add(D,LS,3,'sein inflammatoire hors lactation');
+if(yes('adenopathy'))add(D,LS,4,'adénopathie');
+if(one('extent')=='Focale')add(D,LS,1,'douleur focale');
+if(D[LS].s>0&&yes('personalCa'))add(D,LS,2,'antécédent personnel de cancer');
+if(D[LS].s>0&&yes('famHist'))add(D,LS,1,'antécédent familial');
+if(D[LS].s>0&&ag>=40)add(D,LS,1,'âge ≥ 40 ans');
+if(yes('massSoft')&&!yes('massHard')&&D[LS].s>=5)D[LS].s-=2;
+/* ménopause */
+if(yes('meno')&&!has('meds','THM')){D[MC].s=0;D[MFK].s=Math.min(D[MFK].s,2)}
+return D
+}
+function calc(){
+var D=engine();
+var A=[];
+var M=[];
+var v=parseInt(val('pain'));
+var ag=num('age');
+var lact=yes('lactation')||yes('postpartum');
+var img=ag&&ag<30?'échographie mammaire en 1re intention (mammographie si suspicion)':ag>=30?'mammographie + échographie':'échographie (< 30 ans) ou mammographie + échographie (≥ 30 ans)';
+var INV={};
+INV[LS]='Triple évaluation : examen clinique, '+img+', microbiopsie si image suspecte (ACR 4–5)';
+INV[MC]='Aucun examen si l’examen clinique est normal ; dépistage selon l’âge ; calendrier de la douleur';
+INV[MNC]='Imagerie ciblée : '+img;
+INV[MFK]='Imagerie selon l’âge : '+img;
+INV[KY]='Échographie mammaire ± ponction évacuatrice (cytologie si liquide sanglant)';
+INV[MA]='Diagnostic clinique ; échographie si collection suspectée (ponction / drainage) ; prélèvement de lait si échec du traitement';
+INV[EG]='Diagnostic clinique ; conseils d’allaitement (vidange efficace, position)';
+INV[EC]='Échographie, mammographie selon l’âge ; prélèvement si abcès ; arrêt du tabac';
+INV[PAR]='Diagnostic clinique ; radiographie si traumatisme';
+INV[MO]='Échographie Doppler ; mammographie (rechercher une lésion associée)';
+INV[ZO]='Diagnostic clinique';
+INV[EX]='ECG, radiographie thoracique ; troponine selon le contexte';
+INV[IA]='Réévaluer le traitement ; aucun examen si l’examen clinique est normal';
+if(yes('massHard'))
+A.push('Masse dure, irrégulière ou fixée : suspicion de cancer, triple évaluation sans délai');
+else if(yes('palpMass')||yes('mass'))
+A.push('Masse mammaire : examen ciblé et imagerie selon l’âge');
+if(yes('bloody'))
+A.push('Écoulement mamelonnaire sanglant : exploration sénologique indiquée');
+else if(yes('unipore'))
+A.push('Écoulement unipore et spontané : exploration sénologique (échographie, mammographie)');
+if(yes('peauOrange')||yes('inspectRetract')||yes('retraction'))
+A.push('Modification cutanée ou rétraction : lésion mammaire sous-jacente à exclure');
+if(yes('adenopathy'))
+A.push('Adénopathie axillaire ou sus-claviculaire : bilan étiologique nécessaire');
+if((yes('fever')&&yes('redness'))||yes('abscess')||yes('fluctuant'))
+A.push(lact?'Mastite compliquée / abcès : échographie et drainage ; l’allaitement peut le plus souvent être poursuivi':'Abcès hors lactation : penser mastite périductale, prélèvement et contrôle à distance');
+if(yes('inflammatory')&&!lact)
+A.push('Sein inflammatoire hors lactation : cancer inflammatoire à éliminer, ne pas attribuer d’emblée à une mastite');
+if(yes('cardiac'))
+A.push('Douleur d’effort, dyspnée ou palpitations : origine cardiaque ou pulmonaire à éliminer (ECG)');
+if(yes('deepBreath')&&v>=7)
+A.push('Douleur thoracique importante majorée à l’inspiration : rechercher une origine extra-mammaire');
+if(ag>=40&&one('extent')=='Focale'&&!yes('cyclic')&&yes('persistent'))
+A.push('Douleur focale, persistante, non cyclique après 40 ans : imagerie mammaire indiquée');
+E('alerts').innerHTML=
+A.length
+?A.map(function(x){
+return '<div class="item red">'+x+'</div>'
+}).join('')
+:'<div class="empty">Aucun signe d’alarme identifié</div>';
+var ar=Object.keys(D)
+.map(function(k){
+return[k,D[k]]
+})
+.filter(function(x){
+return x[1].s>0
+})
+.sort(function(a,b){
+return b[1].s-a[1].s
+});
+var note='';
+if(ar.length&&(ar[0][0]==MC||ar[0][0]==MFK)&&!A.length)
+note='<div class="note">Mastalgie cyclique : si l’examen clinique est normal, information et réassurance ; une douleur isolée révèle rarement un cancer.</div>';
+if(yes('famHist')||yes('personalCa'))
+note+='<div class="note">Antécédent personnel ou familial : évaluer le niveau de risque (consultation d’oncogénétique selon l’histoire familiale).</div>';
+E('dx').innerHTML=
+(ar.length
+?ar.slice(0,5).map(function(x){
+var l=
+x[1].s>=8
+?'Très évocateur'
+:x[1].s>=4
+?'Compatible'
+:'À considérer';
+var c=
+x[1].s>=8
+?'b1'
+:x[1].s>=4
+?'b2'
+:'b3';
+return '<div class="item">'+
+'<span class="badge '+c+'">'+l+'</span>'+
+'<span class="name">'+x[0]+'</span>'+
+'<div class="why">'+x[1].a.join(' · ')+'</div>'+
+'</div>'
+}).join('')
+:'<div class="empty">Renseigner les données</div>')+note;
+E('inv').innerHTML=invHTML(ar,INV);
+if(!val('age'))
+M.push('Âge (oriente le choix de l’imagerie) ?');
+if(!S.cyclic&&!S.cycle&&!yes('meno'))
+M.push('Relation avec le cycle menstruel ?');
+if(yes('cyclic')&&!S.cycle)
+M.push('Moment par rapport au cycle ?');
+if(one('extent')=='Focale'&&!S.mass&&!S.palpMass)
+M.push('Masse perçue ou palpable ?');
+if(yes('discharge')&&!S.bloody)
+M.push('Écoulement sanglant ?');
+if(yes('discharge')&&!S.unipore)
+M.push('Écoulement unipore et spontané ?');
+if((yes('redness')||yes('heat'))&&!S.fever)
+M.push('Fièvre / frissons ?');
+if((yes('inflammatory')||yes('redness'))&&!S.lactation)
+M.push('Allaitement en cours ?');
+if(yes('lactation')&&!S.engorgement)
+M.push('Engorgement mammaire ?');
+if(yes('lactation')&&!S.nippleFissure)
+M.push('Crevasses du mamelon ?');
+if(yes('movement')&&!S.chestWall)
+M.push('Douleur de paroi reproductible à la palpation ?');
+if(!S.famHist)
+M.push('Antécédent familial de cancer du sein / de l’ovaire ?');
+E('missing').innerHTML=
+M.length
+?M.slice(0,5).map(function(x){
+return '<div class="item">→ '+x+'</div>'
+}).join('')
+:'<div class="empty">Pas d’élément discriminant majeur manquant</div>';
+sumI();
+sumE()
+}
+function sumI(){
+var p=[];
+var neg=[];
+var s='Mastodynie';
+var v=parseInt(val('pain'));
+if(one('side'))
+s+=' '+one('side').toLowerCase();
+if(one('extent'))
+s+=', '+one('extent').toLowerCase();
+if(val('duration'))
+s+=', évoluant depuis '+val('duration');
+if(v)
+s+=', intensité '+v+'/10';
+if(S.char&&S.char.length)
+s+=', à type de '+list(S.char).toLowerCase();
+p.push(s+'.');
+[
+['cyclic','Caractère cyclique.','cyclicité'],
+['persistent','Douleur persistante.','caractère persistant'],
+['progressive','Douleur progressivement croissante.','progression'],
+['mass','Masse mammaire perçue.','masse perçue'],
+['discharge','Écoulement mamelonnaire.','écoulement mamelonnaire'],
+['bloody','Écoulement mamelonnaire sanglant.','écoulement sanglant'],
+['retraction','Rétraction mamelonnaire rapportée.','rétraction mamelonnaire'],
+['skin','Modification cutanée rapportée.','modification cutanée'],
+['unipore','Écoulement unipore et spontané.','écoulement unipore'],
+['suddenLump','Boule douloureuse d’apparition brutale.','apparition brutale d’une boule']
+].forEach(function(x){
+if(yes(x[0]))
+p.push(x[1]);
+else if(no(x[0]))
+neg.push(x[2])
+});
+if(S.cycle&&S.cycle.length)
+p.push('Relation au cycle : '+list(S.cycle).toLowerCase()+'.');
+var i=[];
+if(yes('fever'))
+i.push('fièvre/frissons');
+if(yes('redness'))
+i.push('rougeur');
+if(yes('heat'))
+i.push('chaleur locale');
+if(yes('swelling'))
+i.push('tuméfaction');
+if(i.length)
+p.push('Signes inflammatoires : '+list(i)+'.');
+var l=[];
+if(yes('preg'))
+l.push('grossesse en cours');
+if(yes('lactation'))
+l.push('allaitement');
+if(yes('postpartum'))
+l.push('post-partum récent');
+if(yes('engorgement'))
+l.push('engorgement');
+if(l.length)
+p.push('Contexte obstétrical : '+list(l)+'.');
+var w=[];
+if(yes('movement'))
+w.push('majoration par mouvements du tronc/bras');
+if(yes('pressure'))
+w.push('douleur reproduite à la pression');
+if(yes('rib'))
+w.push('douleur costale/sternale');
+if(yes('deepBreath'))
+w.push('majoration à l’inspiration');
+if(yes('cardiac'))
+w.push('douleur d’effort/dyspnée/palpitations');
+if(yes('bandPain'))
+w.push('brûlure en bande intercostale');
+if(w.length)
+p.push('Composante pariétale : '+list(w)+'.');
+var r=[];
+if(val('age'))
+r.push(val('age')+' ans');
+if(yes('meno'))
+r.push('ménopausée');
+if(yes('smoker'))
+r.push('tabagisme');
+if(yes('famHist'))
+r.push('antécédent familial de cancer du sein/ovaire');
+if(yes('personalCa'))
+r.push('antécédent personnel de cancer du sein');
+if(r.length)
+p.push('Terrain : '+list(r)+'.');
+if(S.meds&&S.meds.length)
+p.push('Contexte hormonal/médicamenteux : '+list(S.meds)+'.');
+if(S.context&&S.context.length)
+p.push('Facteurs associés : '+list(S.context)+'.');
+if(yes('impact'))
+p.push('Retentissement fonctionnel présent.');
+if(yes('sleep'))
+p.push('Retentissement sur le sommeil.');
+if(yes('anxiety'))
+p.push('Inquiétude importante associée.');
+if(neg.length)
+p.push('Absence rapportée de '+list(neg)+'.');
+E('si').innerHTML=p.join(' ')
+}
+function sumE(){
+var p=[];
+var i=[];
+var m=[];
+var n=[];
+[
+['inspectSkin','anomalie cutanée'],
+['peauOrange','peau d’orange'],
+['inspectRetract','rétraction ou déviation mamelonnaire'],
+['inflammatory','placard inflammatoire'],
+['nippleFissure','crevasses du mamelon'],
+['cord','cordon induré sous-cutané'],
+['vesicles','éruption vésiculeuse en bande']
+].forEach(function(x){
+if(yes(x[0]))
+i.push(x[1])
+});
+if(i.length)
+p.push('Inspection : '+list(i)+'.');
+[
+['palpMass','masse palpable'],
+['massHard','masse dure, irrégulière ou fixée'],
+['massSoft','masse régulière, mobile, rénitente'],
+['nodular','seins nodulaires bilatéraux'],
+['retroareolar','empâtement rétro-aréolaire'],
+['focalTender','douleur focale reproductible'],
+['diffTender','sensibilité diffuse'],
+['fluctuant','collection/fluctuation'],
+['abscess','abcès suspect']
+].forEach(function(x){
+if(yes(x[0]))
+m.push(x[1])
+});
+if(m.length)
+p.push('Palpation mammaire : '+list(m)+'.');
+[
+['adenopathy','adénopathie axillaire/sus-claviculaire'],
+['chestWall','douleur de paroi thoracique reproductible'],
+['costochondral','douleur costo-chondrale']
+].forEach(function(x){
+if(yes(x[0]))
+n.push(x[1])
+});
+if(n.length)
+p.push('Aires ganglionnaires/paroi : '+list(n)+'.');
+E('se').innerHTML=
+p.length
+?p.join(' ')
+:'Aucune donnée renseignée.'
+}
+function cp(id,b){
+var x=document.createElement('textarea');
+x.value=E(id).innerText;
+document.body.appendChild(x);
+x.select();
+document.execCommand('copy');
+x.remove();
+fl(b)
+}
+function cpAll(b){
+var x=document.createElement('textarea');
+x.value='INTERROGATOIRE\n'+E('si').innerText+'\n\nEXAMEN PHYSIQUE\n'+E('se').innerText;
+document.body.appendChild(x);
+x.select();
+document.execCommand('copy');
+x.remove();
+fl(b)
+}
+function fl(b){
+var x=b.innerHTML;
+b.innerHTML='Copié';
+setTimeout(function(){
+b.innerHTML=x
+},900)
+}
+function resetAll(){
+S={};
+document.querySelectorAll('[data-radio]').forEach(function(x){x.checked=false});
+document.querySelectorAll('[data-select]').forEach(function(x){x.value=''});
+document.querySelectorAll('.chips').forEach(function(x){x.innerHTML=''});
+document.querySelectorAll('.field').forEach(function(x){x.value=''});
+E('pain').value=0;
+E('pv').innerHTML='0/10';
+calc()
+}
+calc()
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>

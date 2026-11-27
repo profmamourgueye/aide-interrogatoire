@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='theme-color' content='rgb(23,45,76)'>
+<meta name='description' content='Outil pédagogique d’aide à l’interrogatoire et à l’examen clinique en gynécologie-obstétrique – Pr Mamour GUEYE, UCAD Dakar'>
+<title>Douleur pelvienne chronique</title>
+<link rel='icon' href='assets/icon.svg' type='image/svg+xml'>
+<link rel='manifest' href='manifest.webmanifest'>
+<link rel='stylesheet' href='assets/nav.css'>
+</head>
+<body>
+<nav class='appnav'><a href='index.html' class='home '>⌂ Accueil</a><a href='douleur-pelvienne-aigue.html' class=''>Douleur aiguë</a><a href='douleur-pelvienne-chronique.html' class='on'>Douleur chronique</a><a href='mastodynie.html' class=''>Mastodynie</a><a href='calculatrices-obstetricales.html' class=''>Calculatrices</a><a href='credits.html' class=''>Crédits</a></nav>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:rgb(245,247,250);color:rgb(31,41,55)}
+body{padding:12px;overflow-x:hidden;line-height:1.45}
+.top{position:sticky;top:0;z-index:1000;background:rgb(23,32,51);color:white;border-radius:10px;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.title{font-size:20px;font-weight:800}.sub{font-size:12px;color:rgb(203,213,225)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab,.btn{border:0;border-radius:7px;padding:10px 14px;font-size:13px;font-weight:750;cursor:pointer}
+.tab{background:rgb(51,65,85);color:rgb(219,228,238)}.tab.on{background:white;color:rgb(23,32,51)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,.85fr);gap:12px;align-items:start}
+.panel,.box{background:white;border:1px solid rgb(225,230,236);border-radius:10px;padding:15px;min-width:0}
+.sec{border-bottom:1px solid rgb(237,240,243);padding:13px 0}.sec:last-child{border:0}
+.sh{font-size:15px;font-weight:800;margin-bottom:10px}
+.n{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:7px;background:rgb(232,238,248);color:rgb(35,72,118);margin-right:8px}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opt{border:1px solid rgb(216,222,231);border-radius:7px;padding:8px 11px;background:rgb(250,251,252);cursor:pointer;user-select:none;line-height:1.25}
+.opt.active{border-color:rgb(49,95,145);background:rgb(234,242,251);color:rgb(23,61,101);font-weight:700}
+.opt.danger.active{background:rgb(253,236,236);border-color:rgb(221,85,85);color:rgb(165,24,24)}
+.row,.row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:13px;align-items:start}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab{font-size:12px;font-weight:800;color:rgb(88,104,124);margin-bottom:6px}
+.field{width:100%;min-width:0;min-height:40px;border:1px solid rgb(204,214,226);border-radius:7px;padding:9px 11px;font:inherit;background:white}
+.field:focus{outline:2px solid rgb(170,200,234);border-color:rgb(49,95,145)}
+.yn{display:flex;gap:6px;flex-wrap:wrap}.yn .opt{min-width:45px;text-align:center}
+.side{position:sticky;top:88px;height:max-content;min-width:0}
+.box{margin-bottom:11px}.alert{background:rgb(255,247,247);border-color:rgb(239,202,202)}
+.ori{background:rgb(247,250,255);border-color:rgb(206,220,236)}
+.miss{background:rgb(255,250,240);border-color:rgb(234,215,174)}
+.bt{font-size:13px;font-weight:800;margin-bottom:9px}
+.red{color:rgb(185,28,28)}.blue{color:rgb(35,79,125)}.orange{color:rgb(146,92,11)}
+.item{border-top:1px solid rgb(237,240,243);padding:9px 0}.item:first-child{border:0}
+.empty,.why{font-size:12px;color:rgb(100,116,139)}.name{font-weight:800}
+.badge{float:right;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:800;margin-left:6px}
+.b1{background:rgb(254,226,226);color:rgb(153,27,27)}.b2{background:rgb(254,243,199);color:rgb(146,64,14)}.b3{background:rgb(229,237,246);color:rgb(49,87,123)}
+.sum{font-size:13px;line-height:1.55;min-height:50px}.actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.copy{background:rgb(35,79,125);color:white}.reset{background:white;border:1px solid rgb(214,220,228)}
+.hide{display:none}.st{font-size:15px;font-weight:900;background:rgb(238,242,247);border-radius:7px;padding:9px 11px;margin:5px 0}
+input[type=range]{max-width:100%;width:100%;accent-color:rgb(35,79,125)}
+@media(min-width:1500px){.grid{grid-template-columns:minmax(0,1.8fr) minmax(350px,.75fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.side{position:static}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{padding:6px;font-size:13px}.top{padding:11px;align-items:flex-start;flex-direction:column}.title{font-size:18px}.panel,.box{padding:11px}.row,.row3{grid-template-columns:1fr;gap:10px}.opt{padding:8px 9px}.side{top:auto}}
+.question{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;padding:8px 10px;border:1px solid rgb(229,234,241);border-radius:8px;background:rgb(250,251,253)}
+.qlab{font-size:12px;font-weight:700;line-height:1.3;color:rgb(53,65,81);flex:1}
+.radios{display:flex;gap:5px;flex-shrink:0}
+.radios label{display:flex;align-items:center;gap:5px;padding:7px 9px;background:white;border:1px solid rgb(211,220,232);border-radius:7px;cursor:pointer;font-size:12px;white-space:nowrap}
+.radios label:has(input:checked){background:rgb(229,239,251);border-color:rgb(51,100,155);color:rgb(29,72,120);font-weight:800}
+.radios input{accent-color:rgb(35,79,125);margin:0}
+.sel{max-width:100%;cursor:pointer;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{border:1px solid rgb(179,201,225);border-radius:6px;background:rgb(232,242,253);color:rgb(28,70,112);padding:5px 8px;cursor:pointer;font-size:12px}
+.row>div,.row3>div{min-width:0}
+#assoc,#abd,#spec,#tv,#other{row-gap:8px}
+@media(max-width:560px){.question{gap:7px}.qlab{font-size:12px}.radios label{padding:6px 7px}}
+
+body{background:rgb(242,246,251);font-size:14px}
+.panel{background:transparent;border:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sec{background:rgb(255,255,255);border:1px solid rgb(217,228,241);border-radius:12px;padding:16px 18px;margin:0;box-shadow:0 1px 3px rgba(30,58,95,.04)}
+.sec:nth-child(even){background:rgb(241,247,255);border-color:rgb(210,225,244)}
+.sec:last-child{border:1px solid rgb(217,228,241)}
+.sh,.st{font-size:16px;font-weight:800;color:rgb(29,70,120);background:rgb(224,236,252);border:1px solid rgb(205,222,243);padding:9px 11px;border-radius:8px;margin:0 0 13px}
+.n{background:rgb(255,255,255);width:28px;height:28px;color:rgb(32,77,128);border:1px solid rgb(202,220,240)}
+.lab{font-size:12px;text-transform:none;letter-spacing:0;color:rgb(65,82,104);margin-bottom:6px}
+.field{height:41px;min-height:41px;padding:8px 11px;border-color:rgb(190,207,228);font-size:14px}
+.sel{height:49px;min-height:49px;font-size:14px;background:rgb(255,255,255)}
+input[type=date],input[type=time]{height:36px;min-height:36px;padding:5px 9px}
+.row,.row3{column-gap:13px;row-gap:11px}
+.question{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;min-width:0;min-height:49px;padding:7px 9px}
+.qlab{min-width:0;overflow-wrap:anywhere;line-height:1.3;font-size:12px;font-weight:700}
+.radios{display:flex;gap:5px;flex-wrap:nowrap;min-width:0}
+.radios label{padding:7px 8px;font-size:12px;gap:5px;white-space:nowrap}
+#assoc,#abd,#spec,#tv,#other{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ip,#ep{display:flex;flex-direction:column;gap:12px}
+#ip.hide,#ep.hide{display:none}
+#ep>.st{margin:0}
+#ep>.sec{margin:0}
+#ep>.st + .sec{margin-top:-12px;border-top-left-radius:0;border-top-right-radius:0}
+@media(min-width:950px) and (max-width:1400px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:650px){.sec{padding:12px}.row,.row3,#assoc,#abd,#spec,#tv,#other{grid-template-columns:1fr}.question{grid-template-columns:minmax(0,1fr) auto}.sh{font-size:15px}}
+
+html,body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.sec{border-color:rgb(178,200,226);box-shadow:0 2px 7px rgba(25,51,87,.055)}
+.sec:nth-child(even){background:rgb(230,240,252);border-color:rgb(164,194,229)}
+.sh,.st{background:rgb(35,79,130);border-color:rgb(35,79,130);color:rgb(255,255,255);font-size:16px;letter-spacing:.1px}
+.n{background:rgb(255,255,255);color:rgb(28,72,122);border-color:rgb(255,255,255)}
+.sel{height:52px;min-height:52px;font-size:15px;border:1px solid rgb(151,178,208);border-radius:8px}
+.chip{background:rgb(220,243,225);border-color:rgb(96,169,112);color:rgb(27,105,49);font-weight:700}
+.radios label:has(input:checked){background:rgb(214,241,222);border-color:rgb(54,145,79);color:rgb(25,104,48);font-weight:800}
+.radios input{accent-color:rgb(34,135,65)}
+.opt.active{background:rgb(214,241,222);border-color:rgb(54,145,79);color:rgb(25,104,48)}
+.tab.on{background:rgb(218,242,225);color:rgb(25,104,48)}
+.question{grid-template-columns:minmax(0,1fr) max-content}
+.qlab{font-size:13px;overflow-wrap:normal;word-break:normal}
+@media(min-width:951px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.question{grid-template-columns:minmax(0,1fr) max-content}.radios label{padding:7px}}
+#cycleQ,#gynQ,#uroQ,#digQ,#musQ,#neuroQ,#impactQ,#gex,#pelvicFloor{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:9px}
+@media(max-width:650px){#cycleQ,#gynQ,#uroQ,#digQ,#musQ,#neuroQ,#impactQ,#gex,#pelvicFloor{grid-template-columns:1fr}}
+.qg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
+@media(max-width:650px){.qg{grid-template-columns:1fr}}
+.inv{background:rgb(243,250,245);border-color:rgb(190,224,201)}
+.green{color:rgb(25,104,48)}
+.inv .item b{color:rgb(27,58,93)}
+.note{font-size:12px;color:rgb(100,116,139);margin-top:8px;border-top:1px dashed rgb(214,222,232);padding-top:7px}
+.foot{font-size:11px;color:rgb(100,116,139);text-align:center;padding:8px 4px 2px;line-height:1.45}
+</style>
+
+<div class='top'>
+<div>
+<div class='title'>Douleur pelvienne chronique</div>
+<div class='sub'>Douleur persistante ou récidivante · orientation étiologique</div>
+</div>
+<div class='tabs'>
+<button id='ti' class='tab on' onclick='pane(0)'>Interrogatoire</button>
+<button id='te' class='tab' onclick='pane(1)'>Examen</button>
+</div>
+</div>
+
+<div class='grid'><div class='panel'>
+
+<div id='ip'>
+
+<div class='sec'>
+<div class='sh'><span class='n'>1</span>Caractéristiques</div>
+<div class='row'>
+<div><div class='lab'>Durée</div><input class='field' id='duration' placeholder='ex. 8 mois'></div>
+<div><div class='lab'>Intensité /10</div><input id='pain' type='range' min='0' max='10' value='0'><b id='pv'>0/10</b></div>
+</div>
+<div style='height:6px'></div>
+<div class='lab'>Siège</div><div class='opts' id='site'></div>
+<div style='height:5px'></div>
+<div class='lab'>Caractère de la douleur</div><div class='opts multi' id='char'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>2</span>Temporalité et cycle</div>
+<div class='row' id='cycleQ'></div>
+<div style='height:6px'></div>
+<div class='lab'>Période de survenue</div><div class='opts multi' id='period'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>3</span>Symptômes gynécologiques</div>
+<div class='row' id='gynQ'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>4</span>Voies urinaires</div>
+<div class='row' id='uroQ'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>5</span>Digestif</div>
+<div class='row' id='digQ'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>6</span>Paroi / appareil locomoteur</div>
+<div class='row' id='musQ'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>7</span>Composante neuropathique</div>
+<div class='row' id='neuroQ'></div>
+<div style='height:6px'></div>
+<div class='lab'>Caractéristiques neuropathiques</div><div class='opts multi' id='neuroChar'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>8</span>Retentissement</div>
+<div class='row' id='impactQ'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>9</span>Signes généraux et contexte de vie</div>
+<div class='row qg' id='genQ'></div>
+</div>
+
+<div class='sec'>
+<div class='sh'><span class='n'>♀</span>Contexte gynéco-obstétrical</div>
+<div class='row'>
+<div><div class='lab'>Âge (ans)</div><input class='field' id='age' type='number' placeholder='ex. 34'></div>
+<div><div class='lab'>DDR</div><input class='field' id='ddr' type='date'></div>
+<div id='qmeno'></div>
+<div></div>
+</div>
+<div style='height:6px'></div>
+<div class='lab'>Antécédents</div>
+<div class='opts multi' id='hist'></div>
+<div style='height:6px'></div>
+<div class='lab'>Traitements / contexte</div>
+<div class='opts multi' id='context'></div>
+</div>
+
+</div>
+
+<div id='ep' class='hide'>
+
+<div class='st'>Examen abdominal et pariétal</div>
+<div class='sec'><div class='row' id='abd'></div></div>
+
+<div class='st'>Examen gynécologique</div>
+<div class='sec'><div class='row' id='gex'></div></div>
+
+<div class='st'>Plancher pelvien / appareil locomoteur</div>
+<div class='sec'><div class='row' id='pelvicFloor'></div></div>
+
+</div>
+</div>
+
+<div class='side'>
+
+<div class='box alert'>
+<div class='bt red'>⚠ SIGNES D’ALARME</div>
+<div id='alerts' class='empty'>Aucun signe d’alarme identifié</div>
+</div>
+
+<div class='box ori'>
+<div class='bt blue'>ORIENTATIONS ARGUMENTÉES</div>
+<div id='dx' class='empty'>Renseigner les données</div>
+</div>
+
+<div class='box miss'>
+<div class='bt orange'>À PRÉCISER</div>
+<div id='missing' class='empty'>Éléments discriminants</div>
+</div>
+
+<div class='box inv'>
+<div class='bt green'>EXAMENS COMPLÉMENTAIRES À DISCUTER</div>
+<div id='inv' class='empty'>Selon les orientations retenues</div>
+</div>
+<div class='box'>
+<div class='bt'>RÉSUMÉ INTERROGATOIRE</div>
+<div id='si' class='sum'>Aucune donnée renseignée.</div>
+<div class='actions'>
+<button class='btn copy' onclick='cp("si",this)'>Copier</button>
+<button class='btn reset' onclick='resetAll()'>Réinitialiser</button>
+</div>
+</div>
+
+<div class='box'>
+<div class='bt'>RÉSUMÉ EXAMEN</div>
+<div id='se' class='sum'>Aucune donnée renseignée.</div>
+<div class='actions'>
+<button class='btn copy' onclick='cp("se",this)'>Copier</button>
+<button class='btn copy' onclick='cpAll(this)'>Copier les 2</button>
+</div>
+</div>
+
+<div class='foot'>Outil pédagogique d’aide au raisonnement clinique · Pr Mamour GUEYE · UCAD Dakar<br>Ne remplace ni l’examen clinique ni le jugement du praticien.</div>
+</div></div>
+
+<script>
+var S={};
+
+function E(i){return document.getElementById(i)}
+function one(k){return S[k]?S[k][0]:''}
+function yes(k){return one(k)=='oui'}
+function no(k){return one(k)=='non'}
+function has(k,v){return S[k]&&S[k].indexOf(v)>-1}
+function val(i){return E(i)?E(i).value:''}
+function num(i){var x=parseFloat(String(val(i)).replace(',','.'));return isNaN(x)?0:x}
+function cycleDay(){
+var v=val('ddr');if(!v)return 0;
+var p=v.split('-');
+var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]),12,0,0,0);
+var n=new Date();n.setHours(12,0,0,0);
+return Math.floor((n.getTime()-d.getTime())/86400000)+1
+}
+function invHTML(ar,INV){
+var r=ar.filter(function(x){return INV[x[0]]}).slice(0,3);
+return r.length
+?r.map(function(x){return '<div class="item"><b>'+x[0]+'</b> : '+INV[x[0]]+'</div>'}).join('')
+:'<div class="empty">Selon les orientations retenues</div>'
+}
+
+function list(a){
+if(!a||!a.length)return'';
+return a.length<2?a[0]:a.slice(0,-1).join(', ')+' et '+a[a.length-1]
+}
+
+function opts(id,k,a,d){
+var multi=E(id).classList.contains('multi');
+E(id).innerHTML='<select class="field sel" data-select="'+k+'" data-multi="'+(multi?1:0)+'"><option value="">— Sélectionner —</option>'+a.map(function(x){return '<option value="'+x+'">'+x+'</option>'}).join('')+'</select>'+(multi?'<div class="chips" id="chips_'+k+'"></div>':'');
+}
+function nice(t){var acr={DDR:1,DIU:1,GEU:1,FID:1,FIG:1,IST:1,IGH:1,TA:1,TV:1,ECBU:1};return t.split(' ').map(function(w,i){var clean=w.replace(/[^A-Za-zÀ-ÿ]/g,'');return acr[clean]?w:(i===0?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():w.toLowerCase())}).join(' ')}
+function q(id,k,l,d){
+E(id).innerHTML='<div class="question"><div class="qlab">'+nice(l)+'</div><div class="radios"><label><input type="radio" name="r_'+k+'" data-radio="'+k+'" value="oui"> Oui</label><label><input type="radio" name="r_'+k+'" data-radio="'+k+'" value="non"> Non</label></div></div>';
+}
+function qset(id,a){
+E(id).innerHTML=a.map(function(x){return '<div id="q'+x[0]+'"></div>'}).join('');
+a.forEach(function(x){q('q'+x[0],x[0],x[1],x[2])})
+}
+opts('site','site',['Médiane','FID','FIG','Bilatérale','Sus-pubienne','Diffuse']);
+opts('char','char',['Pesanteur','Crampiforme','Brûlure','Élancement','Électrique','Continue','Intermittente']);
+opts('period','period',['Prémenstruelle','Pendant les règles','Ovulatoire','Indépendante du cycle']);
+opts('neuroChar','neuroChar',['Brûlure','Décharges électriques','Picotements','Engourdissement']);
+opts('hist','hist',['Endométriose','Adénomyose','Fibrome','IGH','Infertilité','Kyste ovarien','Tuberculose','Césarienne','Chirurgie pelvienne']);
+opts('context','context',['DIU','Contraception hormonale','Traitement hormonal','Post-partum','Multiparité']);
+
+qset('cycleQ',[
+['cyclic','DOULEUR CYCLIQUE',0],
+['dysmen','DYSMÉNORRHÉE',0],
+['worseMenses','MAJORATION PENDANT LES RÈGLES',0],
+['midcycle','DOULEUR OVULATOIRE',0]
+]);
+
+qset('gynQ',[
+['deepDys','DYSPAREUNIE PROFONDE',0],
+['superDys','DYSPAREUNIE SUPERFICIELLE',0],
+['dyschezia','DYSCHÉSIE / DOULEUR À LA DÉFÉCATION',0],
+['bleed','MÉTRORRAGIES',1],
+['heavy','MÉNORRAGIES / RÈGLES ABONDANTES',0],
+['discharge','LEUCORRHÉES ANORMALES',0],
+['postcoital','SAIGNEMENTS POST-COÏTAUX',1],
+['postcoitalPain','DOULEUR PROLONGÉE APRÈS LES RAPPORTS',0],
+['oligo','OLIGO-AMÉNORRHÉE',0]
+]);
+
+qset('uroQ',[
+['frequency','POLLAKIURIE / URGENTURIE',0],
+['dysuria','DYSURIE',0],
+['fillPain','DOULEUR AU REMPLISSAGE VÉSICAL',0],
+['voidRelief','SOULAGEMENT APRÈS MICTION',0],
+['recurrentUTI','ECBU RÉPÉTÉS NÉGATIFS',0],
+['hematuria','HÉMATURIE',1],
+['termHema','HÉMATURIE TERMINALE',1]
+]);
+
+qset('digQ',[
+['bowel','BALLONNEMENT / TROUBLES DU TRANSIT',0],
+['constip','CONSTIPATION',0],
+['diarrhea','DIARRHÉE',0],
+['meal','LIEN AVEC LES REPAS',0],
+['reliefStool','SOULAGEMENT APRÈS SELLES',0],
+['rectalBleed','RECTORRAGIES',1]
+]);
+
+qset('musQ',[
+['movement','MAJORÉE PAR MOUVEMENTS / POSTURE',0],
+['wall','DOULEUR PARIÉTALE LOCALISABLE',0],
+['pressure','REPRODUITE À LA PRESSION',0],
+['back','LOMBALGIE ASSOCIÉE',0],
+['standing','MAJORÉE DEBOUT / EN FIN DE JOURNÉE',0],
+['sitting','MAJORÉE ASSISE, SOULAGÉE DEBOUT OU COUCHÉE',0]
+]);
+
+qset('neuroQ',[
+['allodynia','ALLODYNIE / HYPERESTHÉSIE',0],
+['nervePath','TRAJET NERVEUX IDENTIFIABLE',0],
+['scarPain','DOULEUR SUR CICATRICE',0],
+['perineal','DOULEUR PÉRINÉALE / VULVAIRE',0],
+['noNight','PAS DE RÉVEIL NOCTURNE PAR LA DOULEUR',0]
+]);
+
+qset('impactQ',[
+['impact','RETENTISSEMENT FONCTIONNEL',0],
+['sexImpact','RETENTISSEMENT SEXUEL',0],
+['sleep','TROUBLES DU SOMMEIL',0]
+]);
+
+q('qmeno','meno','MÉNOPAUSÉE',0);
+
+qset('genQ',[
+['weightLoss','AMAIGRISSEMENT / SUEURS NOCTURNES',1],
+['fever','FIÈVRE PROLONGÉE',1],
+['tbContext','CONTACT OU ANTÉCÉDENT TUBERCULEUX',1],
+['freshwater','BAIGNADE EN EAU DOUCE (ZONE D’ENDÉMIE BILHARZIENNE)',0],
+['psy','ANXIÉTÉ / HUMEUR DÉPRESSIVE',0],
+['abuse','ANTÉCÉDENT DE VIOLENCES SEXUELLES OU PHYSIQUES',1]
+]);
+
+qset('abd',[
+['mass','MASSE ABDOMINO-PELVIENNE',1],
+['wallTender','DOULEUR PARIÉTALE REPRODUCTIBLE',0],
+['carnett','TEST DE CARNETT POSITIF',0],
+['guarding','DÉFENSE / IRRITATION PÉRITONÉALE',1],
+['ascites','ASCITE',1]
+]);
+
+qset('gex',[
+['uterTender','UTÉRUS SENSIBLE',0],
+['uterLarge','UTÉRUS GLOBULEUX RÉGULIER',0],
+['uterIrreg','UTÉRUS AUGMENTÉ IRRÉGULIER / BOSSELÉ',0],
+['uterFixed','UTÉRUS FIXÉ / PEU MOBILE',0],
+['adnPain','DOULEUR ANNEXIELLE',0],
+['adnMass','MASSE ANNEXIELLE',1],
+['cmt','MOBILISATION CERVICALE DOULOUREUSE',0],
+['posterior','NODULE / DOULEUR CUL-DE-SAC POSTÉRIEUR',0],
+['specAbn','SPÉCULUM ANORMAL (LEUCORRHÉES)',0],
+['cervixLesion','LÉSION CERVICALE / COL SAIGNANT AU CONTACT',1],
+['sandy','LÉSIONS VULVO-CERVICALES « GRAINS DE SABLE »',1],
+['vestib','TEST DU COTON-TIGE VESTIBULAIRE POSITIF',0]
+]);
+
+qset('pelvicFloor',[
+['pfTender','HYPERTONIE / DOULEUR PLANCHER PELVIEN',0],
+['trigger','POINTS GÂCHETTES MYOFASCIAUX',0],
+['hip','DOULEUR HANCHE / SACRO-ILIAQUE',0],
+['pudendal','DOULEUR AU TOUCHER DE L’ÉPINE SCIATIQUE (NERF PUDENDAL)',0]
+]);
+
+document.querySelectorAll('[data-radio]').forEach(function(x){
+x.onchange=function(){S[this.dataset.radio]=[this.value];calc()}
+});
+document.querySelectorAll('[data-select]').forEach(function(x){
+x.onchange=function(){
+var k=this.dataset.select,v=this.value,m=this.dataset.multi=='1';
+if(!v)return;
+if(m){
+if(!S[k])S[k]=[];
+if(S[k].indexOf(v)<0)S[k].push(v);
+var c=E('chips_'+k);
+c.innerHTML=S[k].map(function(t){return '<button type="button" class="chip" data-chip="'+k+'" data-value="'+t+'">'+t+' ×</button>'}).join('');
+this.value='';
+}else S[k]=[v];
+calc()
+}
+});
+document.addEventListener('click',function(e){
+var x=e.target;
+if(!x.dataset.chip)return;
+var k=x.dataset.chip,v=x.dataset.value;
+S[k]=(S[k]||[]).filter(function(t){return t!==v});
+E('chips_'+k).innerHTML=S[k].map(function(t){return '<button type="button" class="chip" data-chip="'+k+'" data-value="'+t+'">'+t+' ×</button>'}).join('');
+calc()
+});
+document.querySelectorAll('.field').forEach(function(x){x.oninput=calc});
+document.querySelectorAll('input[type=date]').forEach(function(x){x.addEventListener('change',function(){this.blur();calc()})});
+E('pain').oninput=function(){
+E('pv').innerHTML=this.value+'/10';
+calc()
+};
+
+function pane(x){
+E('ip').className=x?'hide':'';
+E('ep').className=x?'':'hide';
+E('ti').className='tab '+(!x?'on':'');
+E('te').className='tab '+(x?'on':'')
+}
+
+function add(D,n,p,a){
+D[n].s+=p;
+if(a&&D[n].a.indexOf(a)<0)D[n].a.push(a)
+}
+
+var EN='Endométriose',AD='Adénomyose',FI='Fibrome utérin',SQ='IGH chronique / séquelles adhérentielles',SDV='Syndrome douloureux vésical (cystite interstitielle)',DIG='Intestin irritable / cause digestive',MF='Dysfonction myofasciale / plancher pelvien',PA='Douleur pariétale / musculo-squelettique',NE='Douleur neuropathique',PU='Névralgie pudendale',VU='Vulvodynie / vestibulodynie',CO='Syndrome de congestion pelvienne',TB='Tuberculose génitale',BI='Bilharziose uro-génitale',AN='Pathologie annexielle',PS='Sensibilisation centrale / facteurs psychosociaux';
+var INV={};
+INV[EN]='Échographie endovaginale par opérateur entraîné, IRM pelvienne ; examen clinique pendant les règles';
+INV[AD]='Échographie endovaginale, IRM pelvienne ; NFS si règles abondantes';
+INV[FI]='Échographie pelvienne (± hystérosonographie), NFS (anémie)';
+INV[SQ]='Prélèvements (Chlamydia, gonocoque, mycoplasme génital), NFS, CRP, échographie ; cœlioscopie si doute';
+INV[SDV]='BU, ECBU (négatif), calendrier mictionnel ; cystoscopie selon le contexte';
+INV[DIG]='Critères de Rome IV ; NFS, CRP ; coloscopie si signe d’alarme ou âge ≥ 50 ans';
+INV[MF]='Examen du plancher pelvien ; rééducation pelvi-périnéale';
+INV[PA]='Diagnostic clinique (test de Carnett) ; échographie pariétale si nodule cicatriciel (endométriose pariétale ?)';
+INV[NE]='Questionnaire DN4 ; avis algologique';
+INV[PU]='Critères de Nantes ; bloc test du nerf pudendal (avis spécialisé)';
+INV[VU]='Diagnostic clinique (test du coton-tige) après élimination d’une infection ou d’une dermatose vulvaire';
+INV[CO]='Échographie Doppler pelvienne ; angio-IRM ou phlébographie selon le contexte';
+INV[TB]='Radiographie thoracique, test IGRA / IDR, recherche de BK (urines, sang menstruel), biopsie d’endomètre, hystérosalpingographie à distance';
+INV[BI]='Recherche d’œufs dans les urines de midi (filtration), BU, échographie vésicale et rénale ; biopsie des lésions cervicales si doute';
+INV[AN]='Échographie pelvienne ; CA-125 selon le contexte (ménopause, masse complexe)';
+INV[PS]='Évaluation du retentissement, dépistage anxiété/dépression (échelle HAD), prise en charge pluridisciplinaire';
+function engine(){
+var D={};
+[EN,AD,FI,SQ,SDV,DIG,MF,PA,NE,PU,VU,CO,TB,BI,AN,PS].forEach(function(k){D[k]={s:0,a:[]}});
+/* endométriose / adénomyose */
+if(yes('cyclic'))add(D,EN,3,'cyclicité');
+if(yes('dysmen')){add(D,EN,3,'dysménorrhée');add(D,AD,3,'dysménorrhée')}
+if(yes('worseMenses')){add(D,EN,2,'majoration menstruelle');add(D,AD,2,'majoration menstruelle')}
+if(yes('deepDys'))add(D,EN,3,'dyspareunie profonde');
+if(yes('dyschezia'))add(D,EN,4,'dyschésie');
+if(yes('cyclic')&&yes('rectalBleed'))add(D,EN,1,'rectorragies cataméniales ?');
+if(yes('cyclic')&&yes('hematuria'))add(D,EN,1,'hématurie cataméniale ?');
+if(has('hist','Endométriose'))add(D,EN,4,'endométriose connue');
+if(has('hist','Infertilité'))add(D,EN,1,'infertilité');
+if(yes('posterior'))add(D,EN,4,'nodule/douleur postérieure');
+if(yes('uterFixed'))add(D,EN,2,'utérus peu mobile');
+if(yes('heavy'))add(D,AD,3,'règles abondantes');
+if(yes('uterLarge'))add(D,AD,4,'utérus globuleux régulier');
+if(yes('uterTender'))add(D,AD,2,'utérus sensible');
+if(has('hist','Adénomyose'))add(D,AD,4,'adénomyose connue');
+/* fibrome */
+if(has('hist','Fibrome'))add(D,FI,3,'fibrome connu');
+if(yes('uterIrreg'))add(D,FI,5,'utérus augmenté irrégulier');
+if(yes('heavy'))add(D,FI,2,'règles abondantes');
+if(yes('mass')&&(yes('uterIrreg')||has('hist','Fibrome')))add(D,FI,1,'masse pelvienne');
+if(yes('frequency')&&D[FI].s>=3)add(D,FI,1,'pollakiurie (compression ?)');
+/* séquelles infectieuses */
+if(has('hist','IGH'))add(D,SQ,3,'antécédent IGH');
+if(has('hist','Chirurgie pelvienne')||has('hist','Césarienne'))add(D,SQ,2,'chirurgie pelvienne');
+if(yes('cmt'))add(D,SQ,2,'mobilisation cervicale douloureuse');
+if(yes('discharge')||yes('specAbn'))add(D,SQ,2,'leucorrhées / spéculum anormal');
+if(yes('deepDys'))add(D,SQ,1,'dyspareunie profonde');
+if(has('context','DIU'))add(D,SQ,1,'DIU');
+if(has('hist','Infertilité')&&D[SQ].s>0)add(D,SQ,1,'infertilité');
+/* vessie */
+if(yes('frequency'))add(D,SDV,3,'pollakiurie/urgenturie');
+if(yes('fillPain'))add(D,SDV,4,'douleur au remplissage');
+if(yes('voidRelief'))add(D,SDV,4,'soulagement après miction');
+if(yes('recurrentUTI'))add(D,SDV,3,'ECBU répétés négatifs');
+/* digestif */
+if(yes('bowel'))add(D,DIG,3,'troubles du transit/ballonnement');
+if(yes('constip')||yes('diarrhea'))add(D,DIG,2,'trouble du transit');
+if(yes('meal'))add(D,DIG,2,'relation aux repas');
+if(yes('reliefStool'))add(D,DIG,3,'soulagement après selles');
+/* plancher / paroi / nerfs */
+if(yes('pfTender'))add(D,MF,4,'plancher pelvien douloureux/hypertonique');
+if(yes('trigger'))add(D,MF,4,'points gâchettes');
+if(yes('deepDys'))add(D,MF,1,'dyspareunie');
+if(yes('superDys'))add(D,MF,2,'dyspareunie superficielle');
+if(yes('movement'))add(D,PA,3,'douleur liée aux mouvements/posture');
+if(yes('wall'))add(D,PA,3,'douleur pariétale localisée');
+if(yes('pressure')||yes('wallTender'))add(D,PA,2,'douleur reproductible');
+if(yes('carnett'))add(D,PA,5,'Carnett positif');
+if(yes('back')||yes('hip'))add(D,PA,2,'composante locomotrice');
+if(has('neuroChar','Brûlure')||has('neuroChar','Décharges électriques'))add(D,NE,3,'caractère neuropathique');
+if(has('neuroChar','Picotements')||has('neuroChar','Engourdissement'))add(D,NE,2,'paresthésies');
+if(yes('allodynia'))add(D,NE,4,'allodynie/hyperesthésie');
+if(yes('nervePath'))add(D,NE,4,'trajet nerveux');
+if(yes('scarPain'))add(D,NE,3,'douleur cicatricielle');
+if(yes('sitting'))add(D,PU,4,'majorée assise, soulagée debout/couchée');
+if(yes('perineal'))add(D,PU,2,'douleur périnéale/vulvaire');
+if(yes('pudendal'))add(D,PU,4,'douleur au toucher de l’épine sciatique');
+if(D[PU].s>=4&&yes('noNight'))add(D,PU,1,'pas de réveil nocturne');
+if(D[PU].s>=4&&(has('neuroChar','Brûlure')||has('neuroChar','Décharges électriques')))add(D,PU,1,'douleur neuropathique');
+if(yes('superDys'))add(D,VU,3,'dyspareunie superficielle');
+if(yes('vestib'))add(D,VU,5,'test du coton-tige positif');
+if(yes('perineal'))add(D,VU,1,'douleur vulvaire');
+if(yes('allodynia')&&D[VU].s>0)add(D,VU,1,'allodynie');
+/* congestion pelvienne */
+if(yes('standing'))add(D,CO,3,'majorée en station debout / fin de journée');
+if(yes('standing')&&has('char','Pesanteur'))add(D,CO,1,'pesanteur');
+if(yes('postcoitalPain'))add(D,CO,2,'douleur post-coïtale prolongée');
+if(has('context','Multiparité')&&D[CO].s>0)add(D,CO,1,'multiparité');
+/* infections tropicales */
+if(yes('tbContext'))add(D,TB,4,'contact / antécédent tuberculeux');
+if(has('hist','Tuberculose'))add(D,TB,4,'tuberculose connue');
+if(yes('weightLoss'))add(D,TB,2,'amaigrissement / sueurs');
+if(yes('fever'))add(D,TB,1,'fièvre prolongée');
+if(D[TB].s>0&&has('hist','Infertilité'))add(D,TB,1,'infertilité');
+if(D[TB].s>0&&yes('oligo'))add(D,TB,1,'oligo-aménorrhée');
+if(yes('freshwater'))add(D,BI,3,'exposition à l’eau douce');
+if(yes('termHema'))add(D,BI,4,'hématurie terminale');
+else if(yes('hematuria')&&yes('freshwater'))add(D,BI,2,'hématurie');
+if(yes('sandy'))add(D,BI,5,'lésions « grains de sable »');
+if(D[BI].s>0&&(yes('postcoital')||yes('bleed')))add(D,BI,1,'saignements génitaux');
+if(D[BI].s>0&&has('hist','Infertilité'))add(D,BI,1,'infertilité');
+/* annexes */
+if(yes('adnPain'))add(D,AN,2,'douleur annexielle');
+if(yes('adnMass'))add(D,AN,5,'masse annexielle');
+if(has('hist','Kyste ovarien'))add(D,AN,2,'kyste ovarien connu');
+if(yes('ascites'))add(D,AN,2,'ascite');
+/* facteurs psychosociaux */
+if(yes('psy'))add(D,PS,2,'anxiété / humeur dépressive');
+if(yes('abuse'))add(D,PS,3,'antécédent de violences');
+if(D[PS].s>0&&yes('sleep'))add(D,PS,1,'troubles du sommeil');
+if(D[PS].s>0&&yes('impact'))add(D,PS,1,'retentissement fonctionnel');
+if(yes('meno')){
+if(D[EN].s>0)D[EN].a.push('rare après la ménopause');
+D[EN].s=Math.round(D[EN].s/2);D[AD].s=Math.round(D[AD].s/2)
+}
+return D
+}
+function calc(){
+var D=engine(),A=[],M=[];
+var v=parseInt(val('pain'));
+var ag=num('age');
+var late=yes('meno')||ag>=50;
+if(yes('meno')&&yes('bleed'))
+A.push('Métrorragies post-ménopausiques : exploration endométriale nécessaire');
+if(yes('postcoital')||yes('cervixLesion'))
+A.push('Saignements post-coïtaux / lésion cervicale : spéculum, dépistage (frottis, IVA) et biopsie si lésion : cancer du col à éliminer');
+if(yes('adnMass')||yes('mass'))
+A.push('Masse pelvienne objectivée : exploration morphologique requise');
+if((yes('adnMass')&&late)||yes('ascites'))
+A.push('Masse annexielle après la ménopause ou ascite : tumeur ovarienne à éliminer (échographie, CA-125)');
+if(yes('weightLoss'))
+A.push('Amaigrissement / sueurs nocturnes : néoplasie ou tuberculose à rechercher');
+if(yes('fever'))
+A.push('Fièvre prolongée : processus infectieux évolutif (IGH, tuberculose, abcès)');
+if(yes('rectalBleed'))
+A.push('Rectorragies : rechercher une cause digestive organique (coloscopie selon l’âge)');
+if(late&&(yes('constip')||yes('diarrhea')||yes('bowel')))
+A.push('Trouble du transit après 50 ans : cancer colorectal à éliminer');
+if(yes('hematuria')||yes('termHema'))
+A.push(yes('freshwater')||yes('termHema')?'Hématurie après exposition à l’eau douce : bilharziose urinaire à rechercher (urines de midi)':'Hématurie : rechercher une cause urologique organique');
+if(yes('guarding'))
+A.push('Irritation péritonéale : réévaluer le caractère réellement chronique');
+if(v>=8)
+A.push('Douleur très intense : réévaluer une complication ou une cause aiguë surajoutée');
+if(yes('abuse'))
+A.push('Antécédent de violences : examen avec consentement explicite, orientation vers une prise en charge adaptée');
+E('alerts').innerHTML=A.length
+?A.map(function(x){return '<div class="item red">'+x+'</div>'}).join('')
+:'<div class="empty">Aucun signe d’alarme identifié</div>';
+var ar=Object.keys(D)
+.map(function(k){return[k,D[k]]})
+.filter(function(x){return x[1].s>0})
+.sort(function(a,b){return b[1].s-a[1].s});
+var multi=ar.filter(function(x){return x[1].s>=4}).length>=3;
+E('dx').innerHTML=(ar.length
+?ar.slice(0,6).map(function(x){
+var l=x[1].s>=8?'Très évocateur':x[1].s>=4?'Compatible':'À considérer';
+var c=x[1].s>=8?'b1':x[1].s>=4?'b2':'b3';
+return '<div class="item">'+
+'<span class="badge '+c+'">'+l+'</span>'+
+'<span class="name">'+x[0]+'</span>'+
+'<div class="why">'+x[1].a.join(' · ')+'</div>'+
+'</div>'
+}).join('')
+:'<div class="empty">Renseigner les données</div>')+
+(multi?'<div class="note">Plusieurs mécanismes coexistent souvent dans la douleur pelvienne chronique : approche multidisciplinaire.</div>':'');
+E('inv').innerHTML=invHTML(ar,INV);
+if(yes('dysmen')&&!S.deepDys)M.push('Dyspareunie profonde ?');
+if((yes('dysmen')||yes('deepDys'))&&!S.dyschezia)M.push('Dyschésie cyclique ?');
+if((yes('bleed')||yes('postcoital'))&&!S.cervixLesion)M.push('Aspect du col au spéculum ?');
+if(yes('frequency')&&!S.fillPain)M.push('Douleur au remplissage vésical ?');
+if(yes('fillPain')&&!S.voidRelief)M.push('Soulagement après miction ?');
+if(yes('hematuria')&&!S.freshwater)M.push('Baignade en eau douce (bilharziose) ?');
+if(has('hist','Infertilité')&&!S.tbContext)M.push('Contact ou antécédent tuberculeux ?');
+if(yes('perineal')&&!S.sitting)M.push('Majoration en position assise ?');
+if(yes('superDys')&&!S.vestib)M.push('Test du coton-tige vestibulaire ?');
+if(yes('bowel')&&!S.reliefStool)M.push('Soulagement après les selles ?');
+if(yes('movement')&&!S.wall)M.push('Douleur pariétale précisément localisable ?');
+if((has('neuroChar','Brûlure')||has('neuroChar','Décharges électriques'))&&!S.allodynia)M.push('Allodynie / hyperesthésie ?');
+if(!S.weightLoss)M.push('Amaigrissement / sueurs nocturnes ?');
+if(yes('impact')&&!S.psy)M.push('Anxiété / humeur dépressive ?');
+E('missing').innerHTML=M.length
+?M.slice(0,5).map(function(x){return '<div class="item">→ '+x+'</div>'}).join('')
+:'<div class="empty">Pas d’élément discriminant majeur manquant</div>';
+sumI();
+sumE()
+}
+
+function sumI(){
+
+var p=[],neg=[];
+var s='Douleur pelvienne chronique ou récidivante';
+var v=parseInt(val('pain'));
+
+if(one('site'))
+s+=', '+one('site').toLowerCase();
+
+if(val('duration'))
+s+=', évoluant depuis '+val('duration');
+
+if(v)
+s+=', intensité '+v+'/10';
+
+if(S.char&&S.char.length)
+s+=', '+list(S.char).toLowerCase();
+
+p.push(s+'.');
+
+[
+['cyclic','Caractère cyclique.','cyclicité'],
+['dysmen','Dysménorrhée associée.','dysménorrhée'],
+['worseMenses','Majoration pendant les règles.','majoration menstruelle'],
+['deepDys','Dyspareunie profonde.','dyspareunie profonde'],
+['superDys','Dyspareunie superficielle.','dyspareunie superficielle'],
+['dyschezia','Dyschésie ou douleur à la défécation.','dyschésie'],
+['bleed','Métrorragies associées.','métrorragies'],
+['heavy','Règles abondantes.','règles abondantes'],
+['postcoital','Saignements post-coïtaux.','saignements post-coïtaux'],
+['postcoitalPain','Douleur prolongée après les rapports.','douleur post-coïtale'],
+['oligo','Oligo-aménorrhée.','oligo-aménorrhée']
+].forEach(function(x){
+if(yes(x[0]))p.push(x[1]);
+else if(no(x[0]))neg.push(x[2])
+});
+
+if(S.period&&S.period.length)
+p.push('Temporalité : '+list(S.period).toLowerCase()+'.');
+
+var u=[];
+
+if(yes('frequency'))u.push('pollakiurie/urgenturie');
+if(yes('dysuria'))u.push('dysurie');
+if(yes('fillPain'))u.push('douleur au remplissage vésical');
+if(yes('voidRelief'))u.push('soulagement après miction');
+if(yes('hematuria'))u.push('hématurie');
+if(yes('termHema'))u.push('hématurie terminale');
+
+if(u.length)
+p.push('Symptômes urinaires : '+list(u)+'.');
+
+var d=[];
+
+if(yes('bowel'))d.push('ballonnement/troubles du transit');
+if(yes('constip'))d.push('constipation');
+if(yes('diarrhea'))d.push('diarrhée');
+if(yes('meal'))d.push('relation aux repas');
+if(yes('reliefStool'))d.push('soulagement après selles');
+if(yes('rectalBleed'))d.push('rectorragies');
+
+if(d.length)
+p.push('Symptômes digestifs : '+list(d)+'.');
+
+var m=[];
+
+if(yes('movement'))m.push('majoration par mouvements/posture');
+if(yes('wall'))m.push('douleur pariétale localisée');
+if(yes('pressure'))m.push('douleur reproduite à la pression');
+if(yes('back'))m.push('lombalgie');
+if(yes('standing'))m.push('majoration debout/en fin de journée');
+if(yes('sitting'))m.push('majoration en position assise');
+
+if(m.length)
+p.push('Composante pariétale/locomotrice : '+list(m)+'.');
+
+var n=[];
+
+if(S.neuroChar&&S.neuroChar.length)
+n=n.concat(S.neuroChar);
+
+if(yes('allodynia'))
+n.push('allodynie/hyperesthésie');
+
+if(yes('nervePath'))
+n.push('trajet nerveux identifiable');
+
+if(yes('scarPain'))
+n.push('douleur cicatricielle');
+
+if(yes('perineal'))
+n.push('douleur périnéale/vulvaire');
+
+if(yes('noNight'))
+n.push('sans réveil nocturne');
+
+if(n.length)
+p.push('Composante neuropathique : '+list(n).toLowerCase()+'.');
+
+if(yes('impact'))
+p.push('Retentissement fonctionnel présent.');
+
+if(yes('sexImpact'))
+p.push('Retentissement sur la sexualité.');
+
+if(yes('sleep'))
+p.push('Retentissement sur le sommeil.');
+
+var g=[];
+if(yes('weightLoss'))g.push('amaigrissement/sueurs nocturnes');
+if(yes('fever'))g.push('fièvre prolongée');
+if(yes('tbContext'))g.push('contact ou antécédent tuberculeux');
+if(yes('freshwater'))g.push('exposition à l’eau douce');
+if(yes('psy'))g.push('anxiété/humeur dépressive');
+if(yes('abuse'))g.push('antécédent de violences');
+if(g.length)
+p.push('Contexte général : '+list(g)+'.');
+
+if(val('age'))
+p.push('Patiente de '+val('age')+' ans.');
+
+if(val('ddr'))
+p.push('DDR : '+val('ddr')+'.');
+
+if(yes('meno'))
+p.push('Patiente ménopausée.');
+
+if(S.hist&&S.hist.length)
+p.push('Antécédents : '+list(S.hist)+'.');
+
+if(S.context&&S.context.length)
+p.push('Contexte : '+list(S.context)+'.');
+
+if(neg.length)
+p.push('Absence rapportée de '+list(neg)+'.');
+
+E('si').innerHTML=p.join(' ')
+}
+
+function sumE(){
+
+var p=[],a=[],g=[],m=[];
+
+[
+['mass','masse abdomino-pelvienne'],
+['wallTender','douleur pariétale reproductible'],
+['carnett','test de Carnett positif'],
+['guarding','défense/irritation péritonéale'],
+['ascites','ascite']
+].forEach(function(x){
+if(yes(x[0]))a.push(x[1])
+});
+
+if(a.length)
+p.push('Examen abdominal/pariétal : '+list(a)+'.');
+
+[
+['uterTender','utérus sensible'],
+['uterLarge','utérus globuleux régulier'],
+['uterIrreg','utérus augmenté irrégulier/bosselé'],
+['uterFixed','utérus fixé ou peu mobile'],
+['adnPain','douleur annexielle'],
+['adnMass','masse annexielle'],
+['cmt','mobilisation cervicale douloureuse'],
+['posterior','nodule ou douleur du cul-de-sac postérieur'],
+['specAbn','anomalie au spéculum'],
+['cervixLesion','lésion cervicale / col saignant au contact'],
+['sandy','lésions vulvo-cervicales « grains de sable »'],
+['vestib','test du coton-tige vestibulaire positif']
+].forEach(function(x){
+if(yes(x[0]))g.push(x[1])
+});
+
+if(g.length)
+p.push('Examen gynécologique : '+list(g)+'.');
+
+[
+['pfTender','hypertonie/douleur du plancher pelvien'],
+['trigger','points gâchettes myofasciaux'],
+['hip','douleur hanche ou sacro-iliaque'],
+['pudendal','douleur au toucher de l’épine sciatique']
+].forEach(function(x){
+if(yes(x[0]))m.push(x[1])
+});
+
+if(m.length)
+p.push('Examen musculo-myofascial : '+list(m)+'.');
+
+E('se').innerHTML=p.length?p.join(' '):'Aucune donnée renseignée.'
+}
+
+function cp(id,b){
+var x=document.createElement('textarea');
+x.value=E(id).innerText;
+document.body.appendChild(x);
+x.select();
+document.execCommand('copy');
+x.remove();
+fl(b)
+}
+
+function cpAll(b){
+var x=document.createElement('textarea');
+x.value='INTERROGATOIRE\n'+E('si').innerText+'\n\nEXAMEN PHYSIQUE\n'+E('se').innerText;
+document.body.appendChild(x);
+x.select();
+document.execCommand('copy');
+x.remove();
+fl(b)
+}
+
+function fl(b){
+var x=b.innerHTML;
+b.innerHTML='Copié';
+setTimeout(function(){b.innerHTML=x},900)
+}
+
+function resetAll(){
+S={};
+document.querySelectorAll('[data-radio]').forEach(function(x){x.checked=false});
+document.querySelectorAll('[data-select]').forEach(function(x){x.value=''});
+document.querySelectorAll('.chips').forEach(function(x){x.innerHTML=''});
+document.querySelectorAll('.field').forEach(function(x){x.value=''});
+E('pain').value=0;
+E('pv').innerHTML='0/10';
+calc()
+}
+calc()
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>
